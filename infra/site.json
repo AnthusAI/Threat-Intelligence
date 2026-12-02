@@ -9,22 +9,21 @@
     "accountId": "712236451410",
     "region": "us-east-1"
   },
-  "hostedZoneId": "Z02552332GG6AM25SFP73",
   "papyrusVersion": "5.109.0",
   "cms": {
-    "domainName": "anth.us",
-    "domainPrefix": "threat-intelligence",
-    "stagingDomainPrefix": "threat-intelligence-staging",
-    "cognitoDomainPrefix": "papyrus-threat-intelligence",
+    "siteOrigin": "https://threat-intelligence.anth.us",
+    "cognitoDomainPrefix": "papyrus-threat-intelligence-cms",
     "applyCognitoDomainPrefix": true,
     "environment": {
       "PAPYRUS_ENABLE_CONSOLE_RESPONDER": "false",
       "PAPYRUS_ENABLE_SLACK": "false",
       "PAPYRUS_ENABLE_INBOUND_EMAIL": "false",
       "PAPYRUS_ENABLE_STORAGE_BACKUPS": "false",
-      "PAPYRUS_OAUTH_REDIRECT_URLS": "https://main.dzefa11i80jyq.amplifyapp.com/newsroom,https://main.dzefa11i80jyq.amplifyapp.com/,http://localhost:3001/,https://threat-intelligence.anth.us/,https://threat-intelligence-staging.anth.us/"
+      "PAPYRUS_OAUTH_REDIRECT_URLS": "http://localhost:3001/,https://threat-intelligence.anth.us/,https://threat-intelligence.anth.us/newsroom,https://threat-intelligence-staging.anth.us/,https://threat-intelligence-staging.anth.us/newsroom",
+      "PAPYRUS_EDITION_SLUG": "current"
     },
-    "cliRemoteLogin": true
+    "cliRemoteLogin": true,
+    "buildComputeType": "STANDARD_8GB"
   },
   "github": {
     "owner": "AnthusAI",
@@ -32,5 +31,9 @@
     "ciCanDeployInfra": false,
     "ownerId": 152415604,
     "repoId": 1282263864
+  },
+  "email": {
+    "mode": "managed",
+    "sendingDomain": "mail.threat-intelligence.anth.us"
   }
 }
