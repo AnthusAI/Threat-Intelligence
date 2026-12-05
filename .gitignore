@@ -17,7 +17,9 @@ npm-debug.log*
 public/seed-art/threat-intelligence/videos/*.mp4
 # >>> papyrus-app sync (generated route shims)
 /app/%5F_preview/\[\[...path\]\]/route.ts
+/app/.well-known/oauth-authorization-server/route.ts
 /app/.well-known/papyrus-cli.json/route.ts
+/app/.well-known/papyrus-site.json/route.ts
 /app/\[year\]/\[month\]/\[day\]/\[articleSlug\]/page.tsx
 /app/\[year\]/\[month\]/\[day\]/page.tsx
 /app/\[year\]/\[month\]/\[day\]/page/\[pageNumber\]/page.tsx
@@ -32,6 +34,11 @@ public/seed-art/threat-intelligence/videos/*.mp4
 /app/api/cyclotron/priming-proof/route.ts
 /app/api/local-preview/derive/route.ts
 /app/api/local-preview/media/route.ts
+/app/api/mcp/oauth/authorize/route.ts
+/app/api/mcp/oauth/resource/route.ts
+/app/api/mcp/oauth/revoke/route.ts
+/app/api/mcp/oauth/token/route.ts
+/app/api/mcp/route.ts
 /app/api/media/\[...path\]/route.ts
 /app/api/newsletter/confirm/route.ts
 /app/api/newsletter/preferences/route.ts
@@ -42,9 +49,19 @@ public/seed-art/threat-intelligence/videos/*.mp4
 /app/api/newsroom/curation/context/route.ts
 /app/api/newsroom/curation/priming/route.ts
 /app/api/newsroom/curation/publication/route.ts
+/app/api/newsroom/source-frameable/route.ts
+/app/api/newsroom/source-icon/route.ts
+/app/api/newsroom/stock-images/route.ts
+/app/api/notifications/confirm/route.ts
+/app/api/notifications/preferences/route.ts
+/app/api/notifications/state/route.ts
+/app/api/notifications/subscribe/route.ts
+/app/api/notifications/unsubscribe/route.ts
 /app/api/reader/comment/delete/route.ts
 /app/api/reader/comment/edit/route.ts
 /app/api/reader/comment/route.ts
+/app/api/reader/extraction/confirm/route.ts
+/app/api/reader/extraction/route.ts
 /app/api/reader/flag/route.ts
 /app/api/reader/handle/route.ts
 /app/api/reader/me/route.ts
@@ -56,8 +73,13 @@ public/seed-art/threat-intelligence/videos/*.mp4
 /app/api/revalidate/route.ts
 /app/archive/page.tsx
 /app/articles/\[slug\]/page.tsx
+/app/cli/approve/route.ts
+/app/cli/callback/route.ts
+/app/cli/challenge/route.ts
+/app/cli/enroll/route.ts
 /app/cyclotron/page.tsx
 /app/layout.tsx
+/app/mcp/authorize/route.ts
 /app/newsroom/\[section\]/\[...selection\]/page.tsx
 /app/newsroom/\[section\]/page.tsx
 /app/newsroom/articles/\[id\]/page.tsx
@@ -67,7 +89,10 @@ public/seed-art/threat-intelligence/videos/*.mp4
 /app/newsroom/insights/page.tsx
 /app/newsroom/layout.tsx
 /app/newsroom/page.tsx
+/app/newsroom/schedule/page.tsx
 /app/newsroom/sections/\[sectionId\]/page.tsx
+/app/newsroom/settings/announcements/x/callback/page.tsx
+/app/newsroom/settings/connect/page.tsx
 /app/newsroom/settings/page.tsx
 /app/robots.ts
 /middleware.ts
