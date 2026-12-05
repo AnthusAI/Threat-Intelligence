@@ -10,7 +10,7 @@
     "region": "us-east-1"
   },
   "hostedZoneId": "Z02552332GG6AM25SFP73",
-  "papyrusVersion": "5.144.0",
+  "papyrusVersion": "5.166.0",
   "cms": {
     "buildTimeoutMinutes": 120,
     "domainName": "anth.us",
