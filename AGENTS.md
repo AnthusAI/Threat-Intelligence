@@ -16,7 +16,7 @@ This repository holds only what is specific to Threat Intelligence (threat-intel
 | CDK app shell | `infra/site.json` (account, hosted zone, domains, Cognito prefix, GitHub ids, `papyrusVersion`) | [site-hosting](https://github.com/AnthusAI/Papyrus/blob/main/docs/site-hosting.md) |
 | Agent-readable output | Switched on in `web/projection.json` (`agents`: Markdown twins, `llms.txt`, `llms-full.txt`; `pageActions` for copy and open-in-AI) | [agent-readable-sites](https://github.com/AnthusAI/Papyrus/blob/main/docs/agent-readable-sites.md) |
 | GA4 and consent | `chrome.ga_measurement_id` and `chrome.consent_mode` in `web/projection.json`; the footer link to Cookie settings | [site-hosting, Consent Mode v2](https://github.com/AnthusAI/Papyrus/blob/main/docs/site-hosting.md) |
-| Beat, doctrine, steering | `corpora/*.yml` and `corpora/papyrus-required-procedures.json` (the Tactus procedures the CLI requires) | [steering-and-relevance](https://github.com/AnthusAI/Papyrus/blob/main/docs/steering-and-relevance.md), local [docs/bootstrap.md](docs/bootstrap.md) |
+| Beat, doctrine, steering | `corpora/*.yml` (the required Tactus procedures ship with Papyrus; the site keeps no copy) | [steering-and-relevance](https://github.com/AnthusAI/Papyrus/blob/main/docs/steering-and-relevance.md), local [docs/bootstrap.md](docs/bootstrap.md) |
 | Agent skills | `skills/seed-update`, `skills/produce-video` | the skill files |
 | Video | `publication/videoml/`, `docs/video-pipeline.md`. Not played on the static site. | [video-pipeline](https://github.com/AnthusAI/Papyrus/blob/main/docs/video-pipeline.md) |
 | Migration script | `bin/front_matter_migration.py` (one-time, run 2026-10-21) | [docs/static-reader.md](docs/static-reader.md) |
@@ -57,7 +57,7 @@ papyrus ops content project --all                      # re-render every page
 
 A backend deploy re-projects by itself (`reprojectOnDeploy`). Read [site-hosting](https://github.com/AnthusAI/Papyrus/blob/main/docs/site-hosting.md) (reconcile and deletion guard) before any non-dry-run reconcile.
 
-**Register a site procedure**: add the procedure under the Papyrus procedure conventions and list its CLI binding in `corpora/papyrus-required-procedures.json`. Runbook: [newsroom-procedures-runbook](https://github.com/AnthusAI/Papyrus/blob/main/docs/newsroom-procedures-runbook.md).
+**Register a site procedure**: add the procedure under the Papyrus procedure conventions and list it in the site's `papyrus-site-procedures.json` (Papyrus's own required-procedures registry ships in the package; a site copy would shadow it). Runbook: [newsroom-procedures-runbook](https://github.com/AnthusAI/Papyrus/blob/main/docs/newsroom-procedures-runbook.md).
 
 **Create an automation**: [automations](https://github.com/AnthusAI/Papyrus/blob/main/docs/automations.md). Only `monitor` triggers run today.
 
