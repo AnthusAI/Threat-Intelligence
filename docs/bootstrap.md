@@ -11,7 +11,6 @@ Anthus Threat Intelligence uses the standard Papyrus publication bootstrap path 
 | `corpora/papyrus-steering.yml` | Canonical corpus `threat-intelligence` |
 | `corpora/papyrus-public-topics.yml` | Public topic teasers |
 | `corpora/papyrus-analysis-profiles.yml` | Biblicus re-index profiles for TI |
-| `corpora/papyrus-required-procedures.json` | Required Tactus procedure seeds |
 
 ## Environment
 
