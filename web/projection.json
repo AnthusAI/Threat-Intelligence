@@ -95,13 +95,6 @@
     "types": ["AI", "AWS", "Azure", "Gaming", "Mission", "Newsroom"],
     "ai": ["chatgpt", "claude", "perplexity"]
   },
-  "redirects": {
-    "patterns": [
-      { "pattern": "^/settings/?$", "to": "/" },
-      { "pattern": "^/icon\\.png$", "to": "/assets/icon.png" },
-      { "pattern": "^/icon-light\\.png$", "to": "/assets/icon-light.png" }
-    ]
-  },
   "chrome": {
     "ga_measurement_id": "G-31SC26SDGX",
     "consent_mode": {

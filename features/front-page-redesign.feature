@@ -46,3 +46,8 @@ Feature: Theme-aware posts feed home
     When a reader requests an edition date page or the archive
     Then the site answers that the page does not exist
     And the header and footer offer no edition or archive link
+
+  Scenario: Old addresses are not redirected
+    Given the site declares no redirect rules in projection.json
+    When a visitor opens /settings or /icon.png
+    Then the page is not found

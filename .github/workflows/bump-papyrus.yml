@@ -1,0 +1,19 @@
+# Opens "chore: bump Papyrus to X" against develop when a newer Papyrus release is on both PyPI and npm, regenerates amplify.yml,
+# dispatches CI on the bump branch, and enables squash auto-merge so it merges once `ci` is green. The release to main stays
+# with this site's own release workflow. Defined by Papyrus (docs/site-hosting.md, "Automated Papyrus bumps").
+# Needs the repository settings "Allow GitHub Actions to create and approve pull requests" and "Allow auto-merge" (both on).
+name: Bump Papyrus
+
+on:
+  schedule: [{ cron: "*/30 * * * *" }]
+  workflow_dispatch:
+
+permissions: { contents: write, pull-requests: write, actions: write }
+
+jobs:
+  bump:
+    # @main until the Papyrus release that carries the build-spec regeneration (PR #2299) is out; then pin that release tag.
+    uses: AnthusAI/Papyrus/.github/workflows/bump-consumer.yml@main
+    with:
+      base: develop
+      ci-workflow: deploy.yml

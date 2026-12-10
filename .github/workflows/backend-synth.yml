@@ -1,0 +1,73 @@
+# Synthesizes the Amplify backend with this site's real config, the way `npx papyrus-infra backend-deploy` does in the Amplify build, but
+# without deploying and without AWS credentials. A backend that cannot synthesize ("Converting circular structure to JSON" from a CDK
+# construct written into amplify outputs, a bad config) fails the pull request here, not seven minutes into an Amplify build.
+# The check itself is Papyrus's (`papyrus-infra backend-synth`), so every site runs the same one.
+#
+# Cheap by design: it runs only when a change can matter (the Papyrus pin, infra/, amplify/, the package files, the site config, or any
+# release pull request into main), and
+# the pip installs the backend bundles are kept between runs (PAPYRUS_BUNDLE_CACHE_DIR, keyed by the Papyrus pin). A pull request that
+# changes none of those skips the synth job in a few seconds. `workflow_dispatch` always synthesizes, and is how the bump workflow starts
+# the check on a bump pull request opened with GITHUB_TOKEN, which starts no workflows itself.
+name: Backend synth
+
+on:
+  pull_request:
+    branches: [develop, main]
+  workflow_dispatch:
+
+concurrency:
+  group: backend-synth-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      synth: ${{ steps.decide.outputs.synth }}
+    steps:
+      - id: decide
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          PR: ${{ github.event.pull_request.number }}
+          BASE: ${{ github.base_ref }}
+        run: |
+          # The release pull request (into main) always synthesizes: it is the last check before a deploy.
+          if [ "$EVENT" != "pull_request" ] || [ "$BASE" = "main" ]; then
+            echo "synth=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          files="$(gh api --paginate "repos/${{ github.repository }}/pulls/$PR/files" --jq '.[].filename')"
+          if echo "$files" | grep -Eq '^(infra/|amplify/|publication/brand|package(-lock)?\.json$|papyrus\.config\.ts$|amplify\.yml$|\.github/workflows/backend-synth\.yml$)'; then
+            echo "synth=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "synth=false" >> "$GITHUB_OUTPUT"
+            echo "No file that can change the backend changed; the synth is skipped."
+          fi
+
+  synth:
+    needs: changes
+    if: needs.changes.outputs.synth == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PAPYRUS_BUNDLE_CACHE_DIR: ${{ github.workspace }}/.papyrus-bundle-cache
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - id: pin
+        run: echo "version=$(node -p "require('./infra/site.json').papyrusVersion")" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: .papyrus-bundle-cache
+          key: papyrus-bundle-${{ steps.pin.outputs.version }}-${{ runner.os }}
+      - run: npx papyrus-infra backend-synth

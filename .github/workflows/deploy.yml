@@ -1,15 +1,18 @@
-# Merge to main deploys: CI runs here (this repository is public, so Actions minutes are free);
+# A release (develop merged into main) deploys; pull requests to develop run CI only. CI runs here (this repository is public, so Actions minutes are free);
 # a green push to main starts the Amplify job for that exact commit through GitHub OIDC.
 # No AWS keys are stored: the role trusts repo:AnthusAI/Threat-Intelligence:ref:refs/heads/main only and may only
 # start and read jobs on this app's main branch. Amplify's own auto-build is off on main.
 # Defined by the Papyrus app shell (docs/site-hosting.md, "Deploy on merge to main").
 name: CI and deploy
 
+# Pull requests opened with GITHUB_TOKEN start no checks, and a release PR merged by auto-merge starts no push run, so release-pr.yml and the bump
+# workflow dispatch this workflow; a dispatch on main deploys like a push.
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main, develop]
+  workflow_dispatch:
 
 concurrency:
   group: ci-deploy-${{ github.ref }}
@@ -35,7 +38,7 @@ jobs:
 
   deploy:
     needs: ci
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     permissions:
       id-token: write
       contents: read
