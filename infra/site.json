@@ -9,14 +9,11 @@
     "accountId": "712236451410",
     "region": "us-east-1"
   },
-  "hostedZoneId": "Z02552332GG6AM25SFP73",
   "papyrusVersion": "6.3.0",
   "cms": {
     "buildTimeoutMinutes": 120,
     "buildComputeType": "STANDARD_8GB",
-    "domainName": "anth.us",
-    "domainPrefix": "threat-intelligence",
-    "stagingDomainPrefix": "threat-intelligence-staging",
+    "siteOrigin": "https://threat-intelligence.anth.us",
     "cognitoDomainPrefix": "papyrus-threat-intelligence-cms",
     "applyCognitoDomainPrefix": true,
     "environment": {
@@ -26,7 +23,26 @@
       "PAPYRUS_ENABLE_STORAGE_BACKUPS": "false",
       "PAPYRUS_OAUTH_REDIRECT_URLS": "https://main.dzefa11i80jyq.amplifyapp.com/newsroom,https://main.dzefa11i80jyq.amplifyapp.com/,http://localhost:3001/,https://threat-intelligence.anth.us/,https://threat-intelligence-staging.anth.us/"
     },
-    "cliRemoteLogin": true
+    "cliRemoteLogin": true,
+    "mcp": {
+      "enabled": true,
+      "oauthClients": {
+        "antigravity": [
+          "https://antigravity.google/oauth-callback",
+          "https://antigravity.google.com/oauth/callback"
+        ],
+        "claude": [
+          "https://claude.ai/api/mcp/auth_callback"
+        ],
+        "claude-code": [
+          "http://localhost:8977/callback"
+        ],
+        "codex": [
+          "http://127.0.0.1:8978/callback"
+        ]
+      },
+      "renewableStaff": true
+    }
   },
   "github": {
     "owner": "AnthusAI",
