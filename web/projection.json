@@ -12,35 +12,40 @@
   "urls": {
     "style": "directory",
     "sections": {
-      "ai": {
-        "base": "ai",
-        "label": "AI",
-        "aliases": ["AI"]
+      "threat-models": {
+        "base": "threat-models",
+        "label": "Threat Models",
+        "aliases": [
+          "Threat Models"
+        ]
       },
-      "aws": {
-        "base": "aws",
-        "label": "AWS",
-        "aliases": ["AWS"]
+      "risk-assessment": {
+        "base": "risk-assessment",
+        "label": "Risk Assessment",
+        "aliases": [
+          "Risk Assessment"
+        ]
       },
-      "azure": {
-        "base": "azure",
-        "label": "Azure",
-        "aliases": ["Azure"]
+      "intelligence": {
+        "base": "intelligence",
+        "label": "Intelligence",
+        "aliases": [
+          "Intelligence"
+        ]
       },
-      "gaming": {
-        "base": "gaming",
-        "label": "Gaming",
-        "aliases": ["Gaming"]
-      },
-      "mission": {
-        "base": "mission",
-        "label": "Mission",
-        "aliases": ["Mission"]
+      "trends": {
+        "base": "trends",
+        "label": "Trends",
+        "aliases": [
+          "Trends"
+        ]
       },
       "newsroom": {
         "base": "inside-the-newsroom",
         "label": "Newsroom",
-        "aliases": ["Newsroom"]
+        "aliases": [
+          "Newsroom"
+        ]
       }
     }
   },
@@ -55,11 +60,10 @@
   "seo": {
     "publisherName": "Anthus AI Solutions",
     "jsonLdTypes": {
-      "ai": "Article",
-      "aws": "Article",
-      "azure": "Article",
-      "gaming": "Article",
-      "mission": "Article",
+      "threat-models": "Article",
+      "risk-assessment": "Article",
+      "intelligence": "Article",
+      "trends": "Article",
       "newsroom": "Article"
     }
   },
@@ -71,9 +75,38 @@
     "iconType": "image/png"
   },
   "listings": {
-    "pageSize": 100,
-    "homeCount": 100,
-    "tags": false
+    "pageSize": 24,
+    "homeCount": 24,
+    "tags": false,
+    "prominence": {
+      "mode": "signals",
+      "dwellDays": {
+        "5": 90,
+        "4": 60
+      },
+      "slots": {
+        "home": {
+          "lead": 1,
+          "feature": 2,
+          "briefs": 12
+        },
+        "group": {
+          "lead": 1,
+          "feature": 1,
+          "briefs": 15
+        },
+        "sectionFront": {
+          "lead": 1,
+          "feature": 2,
+          "briefs": 8
+        },
+        "listing": {
+          "lead": 1,
+          "feature": 2,
+          "briefs": 8
+        }
+      }
+    }
   },
   "sitemap": {
     "style": "single",
@@ -92,8 +125,18 @@
   },
   "pageActions": {
     "enabled": true,
-    "types": ["AI", "AWS", "Azure", "Gaming", "Mission", "Newsroom"],
-    "ai": ["chatgpt", "claude", "perplexity"]
+    "types": [
+      "Threat Models",
+      "Risk Assessment",
+      "Intelligence",
+      "Trends",
+      "Newsroom"
+    ],
+    "ai": [
+      "chatgpt",
+      "claude",
+      "perplexity"
+    ]
   },
   "chrome": {
     "ga_measurement_id": "G-31SC26SDGX",
@@ -113,5 +156,14 @@
     "markdown": true,
     "llmsTxt": true,
     "llmsFull": true
-  }
+  },
+  "pages": [
+    {
+      "id": "home",
+      "path": "",
+      "title": "Threat Intelligence",
+      "description": "Practical advice for staying secure as the threat landscape shifts.",
+      "source": "pages/home.md"
+    }
+  ]
 }
