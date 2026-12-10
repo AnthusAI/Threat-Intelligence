@@ -17,7 +17,7 @@
     "domainName": "anth.us",
     "domainPrefix": "threat-intelligence",
     "stagingDomainPrefix": "threat-intelligence-staging",
-    "cognitoDomainPrefix": "papyrus-threat-intelligence",
+    "cognitoDomainPrefix": "papyrus-threat-intelligence-cms",
     "applyCognitoDomainPrefix": true,
     "environment": {
       "PAPYRUS_ENABLE_CONSOLE_RESPONDER": "false",
