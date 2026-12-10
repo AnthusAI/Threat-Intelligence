@@ -18,6 +18,8 @@ public/seed-art/threat-intelligence/videos/*.mp4
 # >>> papyrus-app sync (generated route shims)
 /app/%5F_preview/\[\[...path\]\]/route.ts
 /app/.well-known/oauth-authorization-server/route.ts
+/app/.well-known/oauth-protected-resource/api/mcp/route.ts
+/app/.well-known/oauth-protected-resource/route.ts
 /app/.well-known/papyrus-cli.json/route.ts
 /app/.well-known/papyrus-site.json/route.ts
 /app/\[year\]/\[month\]/\[day\]/\[articleSlug\]/page.tsx
@@ -80,8 +82,14 @@ public/seed-art/threat-intelligence/videos/*.mp4
 /app/cyclotron/page.tsx
 /app/layout.tsx
 /app/mcp/authorize/route.ts
+/app/mcp/callback/route.ts
+/app/mcp/connections/route.ts
+/app/mcp/reader-handoff/route.ts
+/app/mcp/sign-in/page.tsx
 /app/newsroom/\[section\]/\[...selection\]/page.tsx
 /app/newsroom/\[section\]/page.tsx
+/app/newsroom/announcements/\[delivery\]/page.tsx
+/app/newsroom/announcements/page.tsx
 /app/newsroom/articles/\[id\]/page.tsx
 /app/newsroom/articles/page.tsx
 /app/newsroom/forum/\[threadId\]/page.tsx

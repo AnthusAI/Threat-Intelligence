@@ -3,27 +3,27 @@ backend:
   phases:
     build:
       commands:
-        - test "$AWS_APP_ID" = "d12wnrx15qbcc2"
         - npm ci --cache .npm --prefer-offline
+        - export PAPYRUS_BUNDLE_CACHE_DIR="$PWD/.papyrus-bundle-cache"
         - npx papyrus-infra backend-deploy
         - export UV_CACHE_DIR="$PWD/.uv-cache"
         - curl -LsSf https://astral.sh/uv/install.sh | sh
         - export PATH="$HOME/.local/bin:$PATH"
         - uv python install 3.12
         - uv venv --python 3.12 .venv
-        - uv pip install --python .venv "papyrus-newsroom[markus]==5.167.0"
+        - uv pip install --python .venv "papyrus-newsroom[markus]==6.1.2"
         - export PATH="$PWD/.venv/bin:$PATH"
-        - PAPYRUS_ROOT="$PWD" PAPYRUS_GRAPHQL_AUTH=iam papyrus procedures seed-required
-        - PAPYRUS_ROOT="$PWD" PAPYRUS_GRAPHQL_AUTH=iam papyrus agents apply
-        - PAPYRUS_ROOT="$PWD" PAPYRUS_GRAPHQL_AUTH=iam papyrus agents schedules --site threat-intelligence
-        - PAPYRUS_ROOT="$PWD" PAPYRUS_GRAPHQL_AUTH=iam papyrus agents listeners
+        - 'if [ "${PAPYRUS_BOOTSTRAP_STAGE:-}" = "1" ]; then echo "Bootstrap stage (PAPYRUS_BOOTSTRAP_STAGE=1): the procedure and agent models are deferred to the second deploy, which runs this step"; else PAPYRUS_ROOT="$PWD" PAPYRUS_GRAPHQL_AUTH=iam python -m papyrus.site_build seed-required; fi'
+        - 'if [ "${PAPYRUS_BOOTSTRAP_STAGE:-}" = "1" ]; then echo "Bootstrap stage (PAPYRUS_BOOTSTRAP_STAGE=1): the procedure and agent models are deferred to the second deploy, which runs this step"; else PAPYRUS_ROOT="$PWD" PAPYRUS_GRAPHQL_AUTH=iam python -m papyrus.site_build apply-definitions; fi'
+        - 'if [ "${PAPYRUS_BOOTSTRAP_STAGE:-}" = "1" ]; then echo "Bootstrap stage (PAPYRUS_BOOTSTRAP_STAGE=1): the procedure and agent models are deferred to the second deploy, which runs this step"; else PAPYRUS_ROOT="$PWD" PAPYRUS_GRAPHQL_AUTH=iam python -m papyrus.site_build sync-schedules --brand threat-intelligence; fi'
+        - 'if [ "${PAPYRUS_BOOTSTRAP_STAGE:-}" = "1" ]; then echo "Bootstrap stage (PAPYRUS_BOOTSTRAP_STAGE=1): the procedure and agent models are deferred to the second deploy, which runs this step"; else PAPYRUS_ROOT="$PWD" PAPYRUS_GRAPHQL_AUTH=iam python -m papyrus.site_build write-listeners; fi'
         - npx papyrus-app alexa-sync || echo "alexa-sync did not complete; the site deploy continues"
 frontend:
   phases:
     build:
       commands:
         - env | grep -e '^PAPYRUS_' -e '^SITE_ENV=' -e '^NEXT_PUBLIC_' >> .env.production
-        - NODE_OPTIONS=--max-old-space-size=6144 npx papyrus-app sync && NODE_OPTIONS=--max-old-space-size=6144 npm run build
+        - npx papyrus-app sync && npm run build
         - cp amplify_outputs.json .next/amplify_outputs.json
   artifacts:
     baseDirectory: .next
@@ -33,3 +33,4 @@ frontend:
     paths:
       - .next/cache/**/*
       - .npm/**/*
+      - .papyrus-bundle-cache/**/*
