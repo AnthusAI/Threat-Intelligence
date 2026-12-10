@@ -1635,3 +1635,126 @@
 .markus-actions-menu [role="menuitem"]:is(:hover, :focus-visible) { background: var(--line); }
 .markus-actions-status { min-width: 6rem; font-size: 13px; color: var(--muted-foreground); }
 .markus-actions-fallback { width: 100%; min-height: 6rem; }
+
+/* Newspaper fronts: Papyrus core draws the front (papyrus-front*); this is Threat Intelligence's brand on it. Text is never set below 14px. */
+
+:root:has(.ti-site) {
+  --papyrus-rows-gap: clamp(24px, 3vw, 48px);
+  --papyrus-front-panel: var(--surface);
+}
+
+.ti-site > header,
+.ti-site > main,
+.ti-site > footer {
+  margin: 0 auto;
+  max-width: var(--content-max);
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+.ti-site > footer {
+  padding-left: 0;
+  padding-right: 0;
+  max-width: none;
+}
+
+.ti-site .papyrus-group {
+  margin-top: var(--section-gap);
+}
+
+.ti-site .papyrus-group-head {
+  align-items: baseline;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.ti-site .papyrus-group-title {
+  color: var(--text-strong);
+  font-size: clamp(28px, 3vw, 48px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.ti-site .papyrus-group-title::before {
+  background: var(--signal);
+  border-radius: 50%;
+  content: "";
+  display: inline-block;
+  height: 0.32em;
+  margin-right: 0.35em;
+  vertical-align: 0.12em;
+  width: 0.32em;
+}
+
+.ti-site .papyrus-group-more {
+  color: var(--signal-text);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.ti-front-card {
+  display: block;
+}
+
+.ti-front-card .ti-post-meta,
+.ti-brief__meta {
+  color: var(--line-muted);
+  display: flex;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  gap: 4px 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ti-front-card--lead .ti-showcase-post__headline {
+  font-size: clamp(32px, 3.4vw, 60px);
+}
+
+.ti-front-card--feature .ti-showcase-post__headline {
+  font-size: clamp(26px, 2.4vw, 40px);
+}
+
+.ti-front-card--lead .ti-showcase-post__summary {
+  font-size: 19.5px;
+}
+
+.ti-front-card--feature .ti-showcase-post__summary {
+  font-size: 18px;
+}
+
+.ti-brief {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 0;
+}
+
+.ti-brief__link {
+  color: var(--text-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ti-brief__desk {
+  color: var(--signal-text);
+}
+
+.ti-brief__headline {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.ti-brief__blurb {
+  color: var(--text-2);
+  font-size: 16.5px;
+  line-height: 1.45;
+  margin: 0;
+}

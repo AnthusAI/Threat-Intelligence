@@ -16,7 +16,6 @@ from pictograms import MASTHEAD_WEB, PLATES
 
 NAME = "Threat Intelligence"
 TAGLINE = "Practical advice for staying secure as the threat landscape shifts."
-SHOWCASE_COUNT = 6
 THEME_STORAGE_KEY = "anthus-threat-intelligence-theme"
 
 # What each page depends on: a post page reads only itself; every other page reads the desks.
@@ -90,17 +89,21 @@ def _header() -> str:
     )
 
 
-def _footer() -> str:
+def _footer_inner() -> str:
     return (
-        '<footer class="ti-site-footer"><div class="ti-site-footer__columns"><div class="ti-site-footer__about">'
+        '<div class="ti-site-footer"><div class="ti-site-footer__columns"><div class="ti-site-footer__about">'
         f'<p class="ti-site-footer__brand">{BRAND_MARK.format(size=24)}<span>Anthus Threat Intelligence</span></p>'
         f'<p class="ti-site-footer__description">{escape(TAGLINE)}<br/>Published by Anthus AI Solutions.</p></div>'
         '<nav aria-label="Footer" class="ti-site-footer__links"><ul class="ti-site-footer__utility-links">'
         '<li><a href="/">Posts</a></li><li><a href="/feed.xml">RSS feed</a></li><li><a class="ti-text-button" href="/newsroom">Log in</a></li>'
         '<li><a href="https://anth.us/privacy/">Privacy</a></li><li><a href="#cookie-settings">Cookie settings</a></li>'
         '</ul></nav></div>'
-        f'<p aria-hidden="true" class="ti-site-footer__wordmark">{NAME}</p></footer>'
+        f'<p aria-hidden="true" class="ti-site-footer__wordmark">{NAME}</p></div>'
     )
+
+
+def _footer() -> str:
+    return f'<footer>{_footer_inner()}</footer>'
 
 
 def _shell(main: str) -> str:
@@ -123,38 +126,53 @@ def body_class(page) -> str:
 def _meta_line(entry) -> str:
     desk = f"<span>{escape(_desk(entry))}</span>" if _desk(entry) else ""
     return (
-        f'<p class="ti-post-meta"><span class="ti-post-meta__type">Post</span>{desk}'
+        f'<p class="ti-post-meta"><span class="ti-post-meta__type">{"Article" if getattr(entry, "type", "") == "article" else "Post"}</span>{desk}'
         f'<time datetime="{escape(_published(entry))}">{escape(_date_label(entry))}</time></p>'
     )
 
 
-def _showcase_item(entry) -> str:
+
+
+
+
+def _front_card(entry, tier: str) -> str:
     summary = f'<span class="ti-showcase-post__summary">{escape(entry.summary_text)}</span>' if entry.summary_text else ""
     return (
-        f'<li><a class="ti-showcase-post" href="{escape(entry.url)}">{_plate(entry)}{_meta_line(entry)}'
-        f'<span class="ti-showcase-post__headline">{escape(entry.title)}</span>{summary}</a></li>'
+        f'<article class="ti-front-card ti-front-card--{tier}"><a class="ti-showcase-post" href="{escape(entry.url)}">{_plate(entry)}{_meta_line(entry)}'
+        f'<span class="ti-showcase-post__headline">{escape(entry.title)}</span>{summary}</a></article>'
     )
 
 
-def _dated_item(entry) -> str:
-    desk = f'<span class="ti-dated-post__desk">{escape(_desk(entry))}</span>' if _desk(entry) else ""
+def _brief_card(entry) -> str:
+    desk = f'<span class="ti-brief__desk">{escape(_desk(entry))}</span>' if _desk(entry) else ""
+    summary = f'<p class="ti-brief__blurb papyrus-brief-blurb">{escape(entry.summary_text)}</p>' if entry.summary_text else ""
     return (
-        f'<li><a class="ti-dated-post" href="{escape(entry.url)}">'
-        f'<time class="ti-dated-post__date" datetime="{escape(_published(entry))}">{escape(_date_label(entry))}</time>'
-        f'<span class="ti-dated-post__copy"><span class="ti-dated-post__headline">{escape(entry.title)}</span>{desk}</span></a></li>'
+        f'<article class="ti-brief" data-tier="minimum"><a class="ti-brief__link" href="{escape(entry.url)}">'
+        f'<span class="ti-brief__meta">{desk}<time datetime="{escape(_published(entry))}">{escape(_date_label(entry))}</time></span>'
+        f'<span class="ti-brief__headline">{escape(entry.title)}</span></a>{summary}</article>'
     )
 
 
-def card(entry, page) -> str:
-    return _showcase_item(entry)
+def card(entry, page, tier=None) -> str:
+    if tier in ("lead", "feature"):
+        return _front_card(entry, tier)
+    return _brief_card(entry)
 
 
-def _band(heading_id: str, title: str, extra_class: str, list_html: str) -> str:
-    return (
-        f'<section aria-labelledby="{heading_id}" class="ti-hero-band{extra_class}">'
-        f'<h2 class="ti-hero-band__heading" id="{heading_id}"><span aria-hidden="true" class="ti-signal-dot"></span>'
-        f'<span class="ti-hero-band__name">{title}</span></h2>{list_html}</section>'
-    )
+def block(name, attributes, page) -> str:
+    if name == "ti-masthead":
+        return _masthead()
+    return ""
+
+
+def masthead(page) -> str:
+    return _header()
+
+
+def footer(page) -> str:
+    return _footer_inner()
+
+
 
 
 def _masthead() -> str:
@@ -166,14 +184,6 @@ def _masthead() -> str:
     )
 
 
-def _home(page) -> str:
-    entries = [entry for entry in page.entries if entry.listed and entry.url]
-    if not entries:
-        return _masthead() + '<p class="ti-empty-state">No posts have been published yet.</p>'
-    showcase, earlier = entries[:SHOWCASE_COUNT], entries[SHOWCASE_COUNT:]
-    latest = _band("ti-latest-posts", "Latest posts", "", f'<ul class="ti-showcase-posts">{"".join(_showcase_item(e) for e in showcase)}</ul>')
-    more = _band("ti-earlier-posts", "Earlier posts", " ti-more-posts", f'<ul class="ti-dated-posts">{"".join(_dated_item(e) for e in earlier)}</ul>') if earlier else ""
-    return _masthead() + latest + more
 
 
 def _post(page) -> str:
@@ -190,31 +200,11 @@ def _post(page) -> str:
     )
 
 
-def _section(page) -> str:
-    view = page.listing
-    items = "".join(_showcase_item(entry) for entry in view.entries)
-    return (
-        f'<section class="ti-page-intro"><h1 class="ti-page-intro__title">{escape(view.label)}</h1></section>'
-        f'<section class="ti-hero-band"><ul class="ti-showcase-posts">{items}</ul></section>'
-        '<p class="ti-article__back"><a class="ti-secondary-button" href="/">Back to the feed</a></p>'
-    )
 
 
-def _not_found() -> str:
-    return (
-        '<section class="ti-page-intro"><h1 class="ti-page-intro__title">Page not found</h1>'
-        '<p class="ti-page-intro__dek">That page does not exist or has moved.</p></section>'
-        '<p class="ti-article__back"><a class="ti-secondary-button" href="/">Back to the feed</a></p>'
-    )
 
 
 def page_body(page):
-    if page.kind == "home":
-        return _shell(_home(page))
     if page.kind == "item":
         return _shell(_post(page))
-    if page.kind == "listing":
-        return _shell(_section(page))
-    if page.kind == "not_found":
-        return _shell(_not_found())
     return None
