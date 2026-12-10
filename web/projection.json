@@ -12,35 +12,40 @@
   "urls": {
     "style": "directory",
     "sections": {
-      "ai": {
-        "base": "ai",
-        "label": "AI",
-        "aliases": ["AI"]
+      "threat-models": {
+        "base": "threat-models",
+        "label": "Threat Models",
+        "aliases": [
+          "Threat Models"
+        ]
       },
-      "aws": {
-        "base": "aws",
-        "label": "AWS",
-        "aliases": ["AWS"]
+      "risk-assessment": {
+        "base": "risk-assessment",
+        "label": "Risk Assessment",
+        "aliases": [
+          "Risk Assessment"
+        ]
       },
-      "azure": {
-        "base": "azure",
-        "label": "Azure",
-        "aliases": ["Azure"]
+      "intelligence": {
+        "base": "intelligence",
+        "label": "Intelligence",
+        "aliases": [
+          "Intelligence"
+        ]
       },
-      "gaming": {
-        "base": "gaming",
-        "label": "Gaming",
-        "aliases": ["Gaming"]
-      },
-      "mission": {
-        "base": "mission",
-        "label": "Mission",
-        "aliases": ["Mission"]
+      "trends": {
+        "base": "trends",
+        "label": "Trends",
+        "aliases": [
+          "Trends"
+        ]
       },
       "newsroom": {
         "base": "inside-the-newsroom",
         "label": "Newsroom",
-        "aliases": ["Newsroom"]
+        "aliases": [
+          "Newsroom"
+        ]
       }
     }
   },
@@ -55,11 +60,10 @@
   "seo": {
     "publisherName": "Anthus AI Solutions",
     "jsonLdTypes": {
-      "ai": "Article",
-      "aws": "Article",
-      "azure": "Article",
-      "gaming": "Article",
-      "mission": "Article",
+      "threat-models": "Article",
+      "risk-assessment": "Article",
+      "intelligence": "Article",
+      "trends": "Article",
       "newsroom": "Article"
     }
   },
@@ -92,8 +96,18 @@
   },
   "pageActions": {
     "enabled": true,
-    "types": ["AI", "AWS", "Azure", "Gaming", "Mission", "Newsroom"],
-    "ai": ["chatgpt", "claude", "perplexity"]
+    "types": [
+      "Threat Models",
+      "Risk Assessment",
+      "Intelligence",
+      "Trends",
+      "Newsroom"
+    ],
+    "ai": [
+      "chatgpt",
+      "claude",
+      "perplexity"
+    ]
   },
   "chrome": {
     "ga_measurement_id": "G-31SC26SDGX",
