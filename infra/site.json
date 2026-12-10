@@ -10,7 +10,7 @@
     "region": "us-east-1"
   },
   "hostedZoneId": "Z02552332GG6AM25SFP73",
-  "papyrusVersion": "6.2.0",
+  "papyrusVersion": "6.3.0",
   "cms": {
     "buildTimeoutMinutes": 120,
     "buildComputeType": "STANDARD_8GB",
