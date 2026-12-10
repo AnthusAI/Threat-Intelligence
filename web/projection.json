@@ -96,12 +96,11 @@
     "ai": ["chatgpt", "claude", "perplexity"]
   },
   "redirects": {
-    "exact": {
-      "/settings": "/",
-      "/settings/": "/",
-      "/icon.png": "/assets/icon.png",
-      "/icon-light.png": "/assets/icon-light.png"
-    }
+    "patterns": [
+      { "pattern": "^/settings/?$", "to": "/" },
+      { "pattern": "^/icon\\.png$", "to": "/assets/icon.png" },
+      { "pattern": "^/icon-light\\.png$", "to": "/assets/icon-light.png" }
+    ]
   },
   "chrome": {
     "ga_measurement_id": "G-31SC26SDGX",

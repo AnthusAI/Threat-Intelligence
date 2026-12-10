@@ -10,13 +10,14 @@
     "region": "us-east-1"
   },
   "hostedZoneId": "Z02552332GG6AM25SFP73",
-  "papyrusVersion": "5.167.0",
+  "papyrusVersion": "6.1.2",
   "cms": {
     "buildTimeoutMinutes": 120,
+    "buildComputeType": "STANDARD_8GB",
     "domainName": "anth.us",
     "domainPrefix": "threat-intelligence",
     "stagingDomainPrefix": "threat-intelligence-staging",
-    "cognitoDomainPrefix": "papyrus-threat-intelligence",
+    "cognitoDomainPrefix": "papyrus-threat-intelligence-cms",
     "applyCognitoDomainPrefix": true,
     "environment": {
       "PAPYRUS_ENABLE_CONSOLE_RESPONDER": "false",
@@ -33,5 +34,9 @@
     "ciCanDeployInfra": false,
     "ownerId": 152415604,
     "repoId": 1282263864
+  },
+  "email": {
+    "mode": "managed",
+    "sendingDomain": "mail.threat-intelligence.anth.us"
   }
 }
