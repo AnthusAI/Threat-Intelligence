@@ -9,7 +9,7 @@
     "accountId": "712236451410",
     "region": "us-east-1"
   },
-  "papyrusVersion": "6.14.1",
+  "papyrusVersion": "6.15.0",
   "cms": {
     "buildTimeoutMinutes": 120,
     "buildComputeType": "STANDARD_8GB",

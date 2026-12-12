@@ -11,7 +11,7 @@ backend:
         - export PATH="$HOME/.local/bin:$PATH"
         - uv python install 3.12
         - uv venv --python 3.12 .venv
-        - uv pip install --python .venv "papyrus-newsroom[markus]==6.14.1"
+        - uv pip install --python .venv "papyrus-newsroom[markus]==6.15.0"
         - export PATH="$PWD/.venv/bin:$PATH"
         - 'if [ "${PAPYRUS_BOOTSTRAP_STAGE:-}" = "1" ]; then echo "Bootstrap stage (PAPYRUS_BOOTSTRAP_STAGE=1): the procedure and agent models are deferred to the second deploy, which runs this step"; else PAPYRUS_ROOT="$PWD" PAPYRUS_GRAPHQL_AUTH=iam python -m papyrus.site_build seed-required; fi'
         - 'if [ "${PAPYRUS_BOOTSTRAP_STAGE:-}" = "1" ]; then echo "Bootstrap stage (PAPYRUS_BOOTSTRAP_STAGE=1): the procedure and agent models are deferred to the second deploy, which runs this step"; else PAPYRUS_ROOT="$PWD" PAPYRUS_GRAPHQL_AUTH=iam python -m papyrus.site_build apply-definitions; fi'
