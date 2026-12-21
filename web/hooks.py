@@ -83,28 +83,12 @@ def _theme_switch() -> str:
     return f'<div aria-label="Theme" class="ti-theme-switch" role="group">{buttons}</div>'
 
 
-def _header() -> str:
-    menu_icon = '<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" viewBox="0 0 16 16" width="16"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg>'
-    return (
-        '<header class="ti-site-header">'
-        f'<a aria-label="Anthus AI Solutions, Threat Intelligence home" class="ti-site-header__brand" href="/">{BRAND_MARK.format(size=22)}'
-        '<span class="ti-site-header__brand-strong">Anthus</span><span class="ti-site-header__brand-muted">AI Solutions</span></a>'
-        '<div class="ti-site-header__actions">'
-        '<nav aria-label="Desks" class="ti-site-header__navigation ti-wide-only"><a class="ti-site-header__navigation-link" href="/">Posts</a></nav>'
-        '<span class="ti-wide-only"><a class="ti-pill-button" href="/newsroom">Log in</a></span>'
-        f'{_theme_switch()}'
-        f'<details class="ti-site-header__menu ti-narrow-only"><summary class="ti-site-header__menu-toggle">{menu_icon}<span>Menu</span></summary>'
-        '<nav aria-label="Desks" class="ti-site-header__menu-panel"><a class="ti-site-header__menu-link" href="/">Posts</a>'
-        '<a class="ti-text-button" href="/newsroom">Log in</a></nav></details>'
-        '</div></header>'
-    )
-
-
 def _footer_inner() -> str:
     return (
         '<div class="ti-site-footer"><div class="ti-site-footer__columns"><div class="ti-site-footer__about">'
-        f'<p class="ti-site-footer__brand">{BRAND_MARK.format(size=24)}<span>Anthus Threat Intelligence</span></p>'
-        f'<p class="ti-site-footer__description">{escape(TAGLINE)}<br/>Published by Anthus AI Solutions.</p></div>'
+        f'<a aria-label="Anthus AI Solutions, Threat Intelligence home" class="ti-site-footer__brand" href="/">{BRAND_MARK.format(size=24)}<span>Anthus Threat Intelligence</span></a>'
+        f'<p class="ti-site-footer__description">{escape(TAGLINE)}<br/>Published by Anthus AI Solutions.</p>'
+        f'{_theme_switch()}</div>'
         '<nav aria-label="Footer" class="ti-site-footer__links"><ul class="ti-site-footer__utility-links">'
         '<li><a href="/">Posts</a></li><li><a href="/feed.xml">RSS feed</a></li><li><a class="ti-text-button" href="/newsroom">Log in</a></li>'
         '<li><a href="https://anth.us/privacy/">Privacy</a></li><li><a href="#cookie-settings">Cookie settings</a></li>'
@@ -120,7 +104,7 @@ def _footer() -> str:
 def _shell(main: str) -> str:
     return (
         '<a class="ti-skip-link" href="#main">Skip to content</a>'
-        f'<div class="ti-container">{_header()}<main id="main">{main}</main>{_footer()}</div>'
+        f'<div class="ti-container"><main id="main">{main}</main>{_footer()}</div>'
     )
 
 
@@ -177,7 +161,8 @@ def block(name, attributes, page) -> str:
 
 
 def masthead(page) -> str:
-    return _header()
+    """No header bar: the brand, Posts, Log in and the theme switch live in the footer, so the page starts with the masthead's web."""
+    return ""
 
 
 def footer(page) -> str:
@@ -204,7 +189,7 @@ def _post(page) -> str:
     figure = f'<div class="ti-article__figure ti-post__image">{_plate(entry)}</div>' if _plate(entry) else ""
     return (
         f'{page.page_actions}<article class="ti-article ti-post"><header class="ti-article__header">'
-        f'<p class="ti-kicker"><a class="ti-kicker__signal" href="/">Post</a>{desk}<time datetime="{escape(_published(entry))}">{escape(_date_label(entry))}</time></p>'
+        f'<p class="ti-kicker"><a class="ti-kicker__signal" href="/">{"Article" if getattr(entry, "type", "") == "article" else "Post"}</a>{desk}<time datetime="{escape(_published(entry))}">{escape(_date_label(entry))}</time></p>'
         f'<h1 class="ti-article__headline ti-post__headline">{escape(entry.title)}</h1>{dek}</header>'
         f'{figure}<div class="ti-article__body">{article_body(page.fragment)}</div></article>'
         '<p class="ti-article__back"><a class="ti-secondary-button" href="/">Back to the feed</a></p>'
