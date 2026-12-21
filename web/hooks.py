@@ -118,6 +118,42 @@ def body_class(page) -> str:
 
 # ---------------------------------------------------------------------------------------------------- pages
 
+def _meta_line(entry) -> str:
+    desk = f"<span>{escape(_desk(entry))}</span>" if _desk(entry) else ""
+    return (
+        f'<p class="ti-post-meta"><span class="ti-post-meta__type">{"Article" if getattr(entry, "type", "") == "article" else "Post"}</span>{desk}'
+        f'<time datetime="{escape(_published(entry))}">{escape(_date_label(entry))}</time></p>'
+    )
+
+
+
+
+
+
+def _front_card(entry, tier: str) -> str:
+    summary = f'<span class="ti-showcase-post__summary">{escape(entry.summary_text)}</span>' if entry.summary_text else ""
+    return (
+        f'<article class="ti-front-card ti-front-card--{tier}"><a class="ti-showcase-post" href="{escape(entry.url)}">{_plate(entry)}{_meta_line(entry)}'
+        f'<span class="ti-showcase-post__headline">{escape(entry.title)}</span>{summary}</a></article>'
+    )
+
+
+def _brief_card(entry) -> str:
+    desk = f'<span class="ti-brief__desk">{escape(_desk(entry))}</span>' if _desk(entry) else ""
+    summary = f'<p class="ti-brief__blurb papyrus-brief-blurb">{escape(entry.summary_text)}</p>' if entry.summary_text else ""
+    return (
+        f'<article class="ti-brief" data-tier="minimum"><a class="ti-brief__link" href="{escape(entry.url)}">'
+        f'<span class="ti-brief__meta">{desk}<time datetime="{escape(_published(entry))}">{escape(_date_label(entry))}</time></span>'
+        f'<span class="ti-brief__headline">{escape(entry.title)}</span></a>{summary}</article>'
+    )
+
+
+def card(entry, page, tier=None) -> str:
+    if tier in ("lead", "feature"):
+        return _front_card(entry, tier)
+    return _brief_card(entry)
+
+
 def block(name, attributes, page) -> str:
     if name == "ti-masthead":
         return _masthead()
