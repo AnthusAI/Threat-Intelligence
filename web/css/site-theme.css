@@ -1758,3 +1758,15 @@
   line-height: 1.45;
   margin: 0;
 }
+
+/* References list (Papyrus's standard citations, css/papyrus-links.css): the reset above removes list numbers, and a superscript number must
+   have a visible match in the list. Colours and the superscript and icon rules stay Papyrus's. */
+.ti-site .citationslist {
+  list-style: decimal;
+  margin-bottom: clamp(32px, 4vw, 48px);
+  padding-inline-start: 1.5em;
+}
+
+.ti-site .citationslist li + li {
+  margin-top: 0.5em;
+}
