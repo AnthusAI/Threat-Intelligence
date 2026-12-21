@@ -18,8 +18,8 @@ NAME = "Threat Intelligence"
 TAGLINE = "Practical advice for staying secure as the threat landscape shifts."
 THEME_STORAGE_KEY = "anthus-threat-intelligence-theme"
 
-# What each page depends on: a post page reads only itself; every other page reads the desks.
-DEPENDS_ON = {"item": [], "*": ["ai", "aws", "azure", "gaming", "mission", "newsroom"]}
+# What each page depends on: every page reads every Story, so a Story in any topic refreshes the front page and listings.
+DEPENDS_ON = None
 
 PRE_PAINT_THEME_SCRIPT = (
     "(function(){try{var s=window.localStorage.getItem(%r);"
@@ -54,8 +54,19 @@ def _published(entry) -> str:
     return entry.summary.published_at or entry.date
 
 
+DESKS = {
+    "ai": "AI",
+    "aws": "AWS",
+    "azure": "Azure",
+    "gaming": "Gaming",
+    "mission": "Mission",
+    "newsroom": "Newsroom",
+}
+
+
 def _desk(entry) -> str:
-    return entry.section.label if entry.section is not None else ""
+    """The topic the Story is about. Pages live under their type, so the topic is the stored section, not the page group."""
+    return DESKS.get(entry.topic or "", "")
 
 
 def _plate(entry) -> str:
