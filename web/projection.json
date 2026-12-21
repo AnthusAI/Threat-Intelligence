@@ -9,38 +9,24 @@
     "language": "en",
     "componentsCss": false
   },
+  "storyTypes": {
+    "default": "article",
+    "types": [
+      "article",
+      "post"
+    ]
+  },
   "urls": {
     "style": "directory",
-    "sections": {
-      "ai": {
-        "base": "ai",
-        "label": "AI",
-        "aliases": ["AI"]
+    "storyAddress": "id",
+    "types": {
+      "article": {
+        "base": "articles",
+        "label": "Articles"
       },
-      "aws": {
-        "base": "aws",
-        "label": "AWS",
-        "aliases": ["AWS"]
-      },
-      "azure": {
-        "base": "azure",
-        "label": "Azure",
-        "aliases": ["Azure"]
-      },
-      "gaming": {
-        "base": "gaming",
-        "label": "Gaming",
-        "aliases": ["Gaming"]
-      },
-      "mission": {
-        "base": "mission",
-        "label": "Mission",
-        "aliases": ["Mission"]
-      },
-      "newsroom": {
-        "base": "inside-the-newsroom",
-        "label": "Newsroom",
-        "aliases": ["Newsroom"]
+      "post": {
+        "base": "posts",
+        "label": "Posts"
       }
     }
   },
@@ -121,8 +107,19 @@
   },
   "pageActions": {
     "enabled": true,
-    "types": ["AI", "AWS", "Azure", "Gaming", "Mission", "Newsroom"],
-    "ai": ["chatgpt", "claude", "perplexity"]
+    "types": [
+      "AI",
+      "AWS",
+      "Azure",
+      "Gaming",
+      "Mission",
+      "Newsroom"
+    ],
+    "ai": [
+      "chatgpt",
+      "claude",
+      "perplexity"
+    ]
   },
   "chrome": {
     "ga_measurement_id": "G-31SC26SDGX",

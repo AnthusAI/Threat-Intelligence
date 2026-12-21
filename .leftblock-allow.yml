@@ -1,6 +1,7 @@
-# LeftBlock overrides: each entry approves one finding (one rule on one exact
-# line content in one file). Changing that line re-blocks it. `kind` is the
-# rule's category, shown for reviewers; it is not part of matching.
+# LeftBlock overrides: each entry approves one reviewed value (one rule
+# matching one exact value in one file). Changing the matched value re-blocks
+# it; unrelated edits to the line do not. `kind` is the rule's category,
+# shown for reviewers; it is not part of matching.
 version: 1
 allow:
   - id: "b8760c7fc3835db6"
@@ -45,3 +46,9 @@ allow:
     kind: "Bare UUID (potential session/agent identifier)"
     reason: "AWS managed CloudFront cache and origin request policy ids in the edge templates; public constants, not identifiers of a session"
     added: 2026-10-21
+  - id: "9e6e60cb952e1eb2"
+    rule: "leftblock-session-uuid"
+    file: "infra/edge/threat-intelligence.yaml"
+    kind: "Bare UUID (potential session/agent identifier)"
+    reason: "AWS managed CloudFront cache policy id (public constant) on the CMS behaviors, in the same template whose other managed ids are already approved; not a session identifier"
+    added: 2026-12-21
