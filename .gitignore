@@ -73,6 +73,9 @@ public/seed-art/threat-intelligence/videos/*.mp4
 /app/api/reader/submit/route.ts
 /app/api/reader/vote/route.ts
 /app/api/revalidate/route.ts
+/app/api/story-preview-link/\[id\]/\[version\]/route.ts
+/app/api/story-preview-render/\[id\]/\[version\]/route.ts
+/app/api/story-preview/\[id\]/\[version\]/route.ts
 /app/archive/page.tsx
 /app/articles/\[slug\]/page.tsx
 /app/cli/approve/route.ts
@@ -89,6 +92,7 @@ public/seed-art/threat-intelligence/videos/*.mp4
 /app/newsroom/\[section\]/\[...selection\]/page.tsx
 /app/newsroom/\[section\]/page.tsx
 /app/newsroom/announcements/\[delivery\]/page.tsx
+/app/newsroom/announcements/issue/page.tsx
 /app/newsroom/announcements/page.tsx
 /app/newsroom/articles/\[id\]/page.tsx
 /app/newsroom/articles/page.tsx
@@ -102,6 +106,8 @@ public/seed-art/threat-intelligence/videos/*.mp4
 /app/newsroom/settings/announcements/x/callback/page.tsx
 /app/newsroom/settings/connect/page.tsx
 /app/newsroom/settings/page.tsx
+/app/newsroom/stories/\[...address\]/page.tsx
+/app/newsroom/stories/page.tsx
 /app/robots.ts
 /middleware.ts
 /.papyrus/
