@@ -1678,17 +1678,6 @@
   text-transform: uppercase;
 }
 
-.ti-site .papyrus-group-title::before {
-  background: var(--signal);
-  border-radius: 50%;
-  content: "";
-  display: inline-block;
-  height: 0.32em;
-  margin-right: 0.35em;
-  vertical-align: 0.12em;
-  width: 0.32em;
-}
-
 .ti-site .papyrus-group-more {
   color: var(--signal-text);
   font-size: 16px;
