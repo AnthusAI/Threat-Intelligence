@@ -1799,39 +1799,8 @@ body.ti-site {
   margin: 0;
 }
 
-body.ti-site:has(.ti-masthead) > .ti-site-header {
-  --ti-header-height: 72px;
-  border-bottom: 0;
-  justify-content: flex-start;
-  left: 0;
-  padding-bottom: 14px;
-  padding-top: 14px;
-  pointer-events: none;
-  position: absolute;
-  right: 0;
-  top: 0;
-}
-
-body.ti-site:has(.ti-masthead) > .ti-site-header > * {
-  pointer-events: auto;
-}
-
 body.ti-site:has(.ti-masthead) .ti-masthead {
-  padding-top: calc(var(--ti-header-height, 72px) + clamp(8px, 2vw, 24px));
-}
-
-/* The nav, Log in and the theme switch follow the brand on the left, so the top-right corner stays clear for the web. */
-@media (min-width: 901px) {
-  body.ti-site:has(.ti-masthead) > .ti-site-header {
-    gap: 12px 40px;
-  }
-}
-
-/* On a phone the web is small and the controls are pills with their own background, so the header keeps its two ends. */
-@media (max-width: 900px) {
-  body.ti-site:has(.ti-masthead) > .ti-site-header {
-    justify-content: space-between;
-  }
+  padding-top: clamp(20px, 2.5vw, 32px);
 }
 
 body.ti-site main:has(> .ti-masthead) {
@@ -1848,8 +1817,13 @@ body.ti-site main:has(> .ti-masthead) > .markus-page-actions {
   order: -1;
 }
 
-body.ti-site:has(.ti-masthead) .ti-site-header__menu-toggle {
-  background: var(--surface);
+a.ti-site-footer__brand:hover {
+  text-decoration: none;
+}
+
+.ti-site-footer__about .ti-theme-switch {
+  align-self: flex-start;
+  margin-top: 14px;
 }
 
 /* With the browser margin gone, the footer's own content keeps the page gutter. */
@@ -1859,4 +1833,11 @@ body.ti-site:has(.ti-masthead) .ti-site-header__menu-toggle {
   max-width: var(--content-max);
   padding-left: var(--gutter);
   padding-right: var(--gutter);
+}
+
+/* Nothing overlaps the web in the top-right corner: where the title would reach it, the copy starts below the web's octagon. */
+@media (max-width: 820px) {
+  body.ti-site:has(.ti-masthead) .ti-masthead {
+    padding-top: calc(var(--masthead-web-width) * 0.42);
+  }
 }

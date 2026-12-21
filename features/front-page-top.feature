@@ -14,23 +14,22 @@ Feature: The web touches the top of the front page
     When I press Tab
     Then the skip link is visible and links to "#main"
 
-  Scenario: The header floats over the masthead and leaves the top-right corner clear
-    When I open "/" in a browser 1440 pixels wide
-    Then the brand, Posts, Log in and the theme switch are in one row at the top left
-    And none of them overlaps the web's top-right corner
+  Scenario: There is no header bar; the brand, Posts, Log in and the theme switch are in the footer
+    When I open "/" or an article page
+    Then no header bar is above the page
+    And the footer holds the brand link to "/", Posts, Log in and the system, light and dark theme switch
 
-  Scenario: On a phone the header keeps the brand, the theme switch and the menu
-    When I open "/" in a browser 390 pixels wide
-    Then the brand, the theme switch and the Menu button are shown over the masthead
-    And the wordmark is not covered by them
+  Scenario: Nothing overlaps the web in the top-right corner at any width
+    When I open "/" at 375, 768, 1024 and 1440 pixels wide
+    Then no text or control overlaps the web, and below 820 pixels the title starts under the web's octagon
 
   Scenario: The page actions follow the masthead
     When I open "/"
     Then Copy Markdown and More are the first thing after the masthead, and nothing sits above the masthead
 
-  Scenario: Article pages keep the header bar and the page actions in the flow
+  Scenario: An article names its type and keeps a way home
     When I open an article page
-    Then the header bar is above the article, followed by the page actions
+    Then its kicker says "Article", and "Back to the feed" and the footer brand link lead home
 
   Scenario: The front page features by age and quality, and orders its sections by their best Story
     Given a five-star Story and four-star Stories inside their display windows
