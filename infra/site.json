@@ -26,6 +26,7 @@
     "cliRemoteLogin": true,
     "mcp": {
       "enabled": true,
+      "referenceSingleTenant": true,
       "renewableStaff": true
     }
   },
