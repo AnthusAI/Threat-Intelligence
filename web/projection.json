@@ -7,7 +7,8 @@
     "description": "Practical advice for staying secure as the threat landscape shifts.",
     "productionUrl": "https://threat-intelligence.anth.us",
     "language": "en",
-    "componentsCss": false
+    "componentsCss": false,
+    "dateFormat": "%b %-d"
   },
   "storyTypes": {
     "default": "article",
@@ -22,11 +23,19 @@
     "types": {
       "article": {
         "base": "articles",
-        "label": "Articles"
+        "label": "Articles",
+        "index": {
+          "source": "pages/articles.md",
+          "latest": 400
+        }
       },
       "post": {
         "base": "posts",
-        "label": "Posts"
+        "label": "Posts",
+        "index": {
+          "source": "pages/posts.md",
+          "latest": 400
+        }
       }
     }
   },
@@ -57,6 +66,10 @@
     "iconType": "image/png"
   },
   "listings": {
+    "types": [
+      "article",
+      "post"
+    ],
     "pageSize": 24,
     "homeCount": 24,
     "tags": false

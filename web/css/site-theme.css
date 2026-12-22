@@ -1042,42 +1042,11 @@
   text-wrap: pretty;
 }
 
-.ti-showcase-posts {
-  display: grid;
-  gap: clamp(32px, 4vw, 64px) clamp(24px, 3vw, 48px);
-  grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
-}
 
-.ti-showcase-post {
-  color: var(--text);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
 
-.ti-showcase-post > .pictogram-plate {
-  border-radius: 14px;
-}
 
-.ti-showcase-post .ti-post-meta {
-  font-size: clamp(12px, 1vw, 16px);
-}
 
-.ti-showcase-post__headline {
-  color: var(--text-strong);
-  font-size: clamp(30px, 3vw, 56px);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.08;
-  text-wrap: balance;
-}
 
-.ti-showcase-post__summary {
-  color: var(--text-2);
-  font-size: clamp(19px, 1.6vw, 26px);
-  line-height: 1.45;
-  text-wrap: pretty;
-}
 
 .ti-more-posts .ti-dated-post__headline {
   font-size: clamp(19px, 1.8vw, 30px);
@@ -1658,94 +1627,133 @@
   max-width: none;
 }
 
-.ti-site .papyrus-group {
-  margin-top: var(--section-gap);
-}
-
-.ti-site .papyrus-group-head {
-  align-items: baseline;
-  display: flex;
-  gap: 16px;
-  justify-content: space-between;
-  margin-bottom: 24px;
+.ti-site {
+  --papyrus-layout-gap: clamp(20px, 2.2vw, 40px);
+  --papyrus-layout-section-gap: clamp(56px, 6vw, 120px);
+  --papyrus-layout-picture-radius: var(--radius-card);
+  --papyrus-layout-picture-ratio: 2;
+  --papyrus-layout-quiet: var(--text-3);
+  --papyrus-layout-kicker: var(--signal-text);
+  --papyrus-layout-heading-size: clamp(28px, 3vw, 56px);
+  --papyrus-layout-heading-weight: 700;
+  --papyrus-layout-top-size: clamp(34px, 4.6vw, 96px);
+  --papyrus-layout-lead-size: clamp(28px, 3.2vw, 64px);
+  --papyrus-layout-feature-size: clamp(22px, 2vw, 40px);
+  --papyrus-layout-brief-size: clamp(18px, 1.3vw, 24px);
 }
 
 .ti-site .papyrus-group-title {
   color: var(--text-strong);
-  font-size: clamp(28px, 3vw, 48px);
-  font-weight: 700;
   letter-spacing: -0.03em;
   text-transform: uppercase;
 }
 
 .ti-site .papyrus-group-more {
   color: var(--signal-text);
-  font-size: 16px;
-  font-weight: 600;
 }
 
-.ti-front-card {
-  display: block;
+.ti-site .papyrus-group-title {
+  scroll-margin-top: 24px;
 }
 
-.ti-front-card .ti-post-meta,
-.ti-brief__meta {
-  color: var(--line-muted);
-  display: flex;
-  flex-wrap: wrap;
+.ti-site .papyrus-layout .markus-card-title {
+  color: var(--text-strong);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.ti-site .papyrus-layout .markus-card-summary {
+  color: var(--text-2);
+}
+
+.ti-site .papyrus-card-kicker,
+.ti-site .papyrus-layout .markus-byline {
   font-family: var(--font-mono);
   font-size: 14px;
-  gap: 4px 12px;
-  letter-spacing: 0.04em;
+  font-weight: 400;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
-.ti-front-card--lead .ti-showcase-post__headline {
-  font-size: clamp(32px, 3.4vw, 60px);
+/* The line drawing fills the frame the layout gives a picture: wide on a lead, square on a brief. */
+.papyrus-card-drawing > .pictogram-plate {
+  aspect-ratio: auto;
+  border-radius: inherit;
 }
 
-.ti-front-card--feature .ti-showcase-post__headline {
-  font-size: clamp(26px, 2.4vw, 40px);
+/* In a brief's small square a wide drawing is shown at half again the frame's width, cropped to its middle, so its lines stay readable. */
+.markus-brief-media .papyrus-card-drawing > .figure-plate {
+  background-size: 10px 10px;
 }
 
-.ti-front-card--lead .ti-showcase-post__summary {
-  font-size: 19.5px;
+.markus-brief-media .pictogram-plate--post-image > .pictogram-canvas {
+  flex: none;
+  height: 100%;
+  width: 160%;
 }
 
-.ti-front-card--feature .ti-showcase-post__summary {
-  font-size: 18px;
+.ti-site .papyrus-top {
+  margin-top: clamp(28px, 3vw, 48px);
 }
 
-.ti-brief {
+/* The front page's side column: the sections on the dot grid, as tall as the lead beside it. */
+.ti-sections {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 18px 0;
+  min-height: 0;
+  padding: clamp(18px, 1.8vw, 32px);
 }
 
-.ti-brief__link {
+/* The publication's web fills the room the list leaves, and adds no height of its own: with no room (a phone) it is not shown. */
+.ti-sections > .brand-web-mark {
+  align-self: center;
+  flex: 1 1 0;
+  height: 0;
+  margin-top: 20px;
+  max-width: 100%;
+  min-height: 0;
+  width: auto;
+}
+
+.ti-sections > .brand-web-mark .s-line {
+  stroke: var(--line-muted);
+  stroke-width: 0.15;
+}
+
+.ti-sections > .brand-web-mark .f-signal {
+  r: 0.6px;
+}
+
+.ti-sections__label {
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.ti-sections a {
+  align-items: baseline;
   color: var(--text-strong);
   display: flex;
-  flex-direction: column;
-  gap: 6px;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 4px 0;
 }
 
-.ti-brief__desk {
-  color: var(--signal-text);
-}
-
-.ti-brief__headline {
-  font-size: 20px;
+.ti-sections__name {
+  font-size: clamp(24px, 2.4vw, 48px);
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   line-height: 1.2;
 }
 
-.ti-brief__blurb {
-  color: var(--text-2);
-  font-size: 16.5px;
-  line-height: 1.45;
-  margin: 0;
+.ti-sections__count {
+  color: var(--signal-text);
+  font-family: var(--font-mono);
+  font-size: 16px;
 }
 
 /* References list (Papyrus's standard citations, css/papyrus-links.css): the reset above removes list numbers, and a superscript number must
