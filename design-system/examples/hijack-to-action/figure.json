@@ -1,0 +1,13 @@
+{
+  "slug": "hijack-to-action",
+  "kind": "chart",
+  "audience": "A defender reading how often road-sign prompt injection got through in a driving simulator.",
+  "shows": "Three counts out of 90 attack runs for each of two models: model hijacked, car carried out the attacker's action, emergency braking stepped in. The middle count is the point. It leaves out the attack types.",
+  "complements": "The text gives the numbers; the bars show that the safety layer below the model almost never caught what got through.",
+  "surrounding_text": "Out of 90 attack runs in the simulator, the attack hijacked Qwen3.5-4B 33 times and Ministral 3 8B 55 times. The car carried out the attacker's action 18 and 27 times. Emergency braking stepped in twice and once.",
+  "alt": "A bar chart of 90 attack runs per model. The model was hijacked 33 times for Qwen 4B and 55 for Ministral 8B. Highlighted: the car followed the attacker 18 and 27 times. Emergency braking stepped in 2 and 1 times. It shows that the brake below the model rarely caught a hijack.",
+  "caption": "Out of 90 attack runs per model, the car carried out the attacker's action up to 27 times, and emergency braking stepped in at most twice.",
+  "credit": "Source: DriveInject.",
+  "labelled_as": "none",
+  "layout": "inline"
+}
