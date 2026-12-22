@@ -37,6 +37,11 @@ Feature: Theme-aware posts feed home
     And it pauses while off screen
     And readers who prefer reduced motion see the resolved frame, still
 
+  Scenario: A Story's drawing is found by its public id
+    Given a drawing is registered for a Story's public id
+    When the Story's slug changes
+    Then its page and its large front-page card still show the drawing
+
   Scenario: A post has its own page
     When a reader opens a post from the feed
     Then the post uses the same header, footer and theme tokens as the feed
