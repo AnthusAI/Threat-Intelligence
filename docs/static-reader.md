@@ -6,7 +6,8 @@
 
 - `web/projection.json`: settings. Stories are addressed by id (`urls.storyAddress: "id"`): an `article` is at `/articles/<id>/<slug>/` and a `post` at `/posts/<id>/<slug>/`, where the id selects the page and the slug only decorates it. The six topics (`AI`, `AWS`, `Azure`, `Gaming`, `Mission`, `Newsroom`) are the Stories' stored sections and show as the desk label on cards; they no longer have listing pages. Before 2026-12-21 Stories lived at `/<section>/<slug>/` (the Newsroom section at `/inside-the-newsroom/`); each of the 18 articles then published keeps its old page, recorded once with `papyrus system content record-pre-switch-addresses`.
 - `web/css/site-theme.css`: the look (theme tokens and layout from the redesign handoff; light, dark, system).
-- `web/hooks.py`: header, masthead, footer, front page, post page, section pages and 404 body. `web/pictograms.py` holds the static copies of each post's pictogram plate (keyed by slug) and the masthead web. A new post without an entry has no figure.
+- `web/pages/home.md`, `articles.md`, `posts.md`: the front page and the index pages, composed with Papyrus's standard front layout (`::include{kind="top"}` and `layout="front"`).
+- `web/hooks.py`: masthead, the front page's side column, the picture (`card_picture`) and label (`card_kicker`) of a card, footer and post page. `web/pictograms.py` holds the static copies of each post's pictogram plate (keyed by slug) and the masthead web. A new post without an entry has no figure on its page; its card shows its stored cover, or the publication's web on the dot grid.
 - Editorial values (title, description, date, aliases) are item front matter in the CMS. `bin/front_matter_migration.py` wrote them from the legacy headline and deck columns on 2026-10-21 (columns kept, so the Amplify reader still renders).
 
 ## URL shapes

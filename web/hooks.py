@@ -1,8 +1,8 @@
 """Threat Intelligence on the standard Papyrus front end: the parts that are this publication's own.
 
 Settings are in projection.json and the look is css/site-theme.css. What lives here is the page chrome (header,
-masthead, footer), the front-page feed, the post page with its pictogram figure, and the section and 404 pages. The
-markup keeps the class names of the previous Next.js reader so the same theme styles it.
+masthead, footer), the line drawings that stand in for a cover, and the post page with its pictogram figure. The front page and
+the index pages are Papyrus's standard front layout (pages/*.md); the theme styles it.
 """
 
 from __future__ import annotations
@@ -73,6 +73,9 @@ def _plate(entry) -> str:
     return PLATES.get(entry.slug, "")
 
 
+PLACEHOLDER_PLATE = f'<div class="figure-plate pictogram-plate"><span class="pictogram-plate__placeholder-mark">{BRAND_MARK.format(size=96)}</span></div>'
+
+
 # ---------------------------------------------------------------------------------------------------- chrome
 
 def _theme_switch() -> str:
@@ -118,45 +121,38 @@ def body_class(page) -> str:
 
 # ---------------------------------------------------------------------------------------------------- pages
 
-def _meta_line(entry) -> str:
-    desk = f"<span>{escape(_desk(entry))}</span>" if _desk(entry) else ""
-    return (
-        f'<p class="ti-post-meta"><span class="ti-post-meta__type">{"Article" if getattr(entry, "type", "") == "article" else "Post"}</span>{desk}'
-        f'<time datetime="{escape(_published(entry))}">{escape(_date_label(entry))}</time></p>'
+def card_picture(entry, page) -> str:
+    """The picture of a Story with no stored cover: its line drawing, or the publication's web on the same dot-grid plate."""
+    return _plate(entry) or PLACEHOLDER_PLATE
+
+
+def card_kicker(entry, page) -> str:
+    return _desk(entry)
+
+
+def _sections_panel(page) -> str:
+    """The front page's side column: the sections under the lead, each a link to its place on the page, on the dot grid. The Story in the lead is not counted twice."""
+    articles = page.ranked([entry for entry in page.entries if entry.type == "article" and entry.url])
+    lead = next(iter(articles), None)
+    counts: dict[str, int] = {}
+    for entry in articles:
+        if entry.topic and entry is not lead:
+            counts[entry.topic] = counts.get(entry.topic, 0) + 1
+    if not counts:
+        return ""
+    rows = "".join(
+        f'<li><a href="#section-{escape(topic)}"><span class="ti-sections__name">{escape(DESKS.get(topic, topic))}</span>'
+        f'<span class="ti-sections__count">{count}</span></a></li>'
+        for topic, count in counts.items()
     )
-
-
-
-
-
-
-def _front_card(entry, tier: str) -> str:
-    summary = f'<span class="ti-showcase-post__summary">{escape(entry.summary_text)}</span>' if entry.summary_text else ""
-    return (
-        f'<article class="ti-front-card ti-front-card--{tier}"><a class="ti-showcase-post" href="{escape(entry.url)}">{_plate(entry)}{_meta_line(entry)}'
-        f'<span class="ti-showcase-post__headline">{escape(entry.title)}</span>{summary}</a></article>'
-    )
-
-
-def _brief_card(entry) -> str:
-    desk = f'<span class="ti-brief__desk">{escape(_desk(entry))}</span>' if _desk(entry) else ""
-    summary = f'<p class="ti-brief__blurb papyrus-brief-blurb">{escape(entry.summary_text)}</p>' if entry.summary_text else ""
-    return (
-        f'<article class="ti-brief" data-tier="minimum"><a class="ti-brief__link" href="{escape(entry.url)}">'
-        f'<span class="ti-brief__meta">{desk}<time datetime="{escape(_published(entry))}">{escape(_date_label(entry))}</time></span>'
-        f'<span class="ti-brief__headline">{escape(entry.title)}</span></a>{summary}</article>'
-    )
-
-
-def card(entry, page, tier=None) -> str:
-    if tier in ("lead", "feature"):
-        return _front_card(entry, tier)
-    return _brief_card(entry)
+    return f'<nav aria-label="Sections" class="ti-sections figure-plate"><h2 class="ti-sections__label">Sections</h2><ul>{rows}</ul>{BRAND_MARK.format(size=320)}</nav>'
 
 
 def block(name, attributes, page) -> str:
     if name == "ti-masthead":
-        return _masthead()
+        return _masthead(attributes.get("title", NAME), attributes.get("dek", ""))
+    if name == "ti-sections":
+        return _sections_panel(page)
     return ""
 
 
@@ -169,17 +165,15 @@ def footer(page) -> str:
     return _footer_inner()
 
 
-
-
-def _masthead() -> str:
+def _masthead(title: str = NAME, dek: str = "") -> str:
+    """The network drawing at the top edge with the page's title beside it. An index page's title sits in the same place as the publication's name on the front page."""
+    line = f'<a href="/">{NAME}</a>. {escape(dek)}' if dek else escape(TAGLINE.rstrip("."))
     return (
         '<section aria-labelledby="ti-masthead-wordmark" class="ti-masthead"><div class="ti-masthead__web">'
         f'<div aria-hidden="true" class="blog-page-background">{MASTHEAD_WEB}</div></div>'
-        f'<div class="ti-masthead__copy"><h1 class="ti-masthead__wordmark" id="ti-masthead-wordmark">{NAME}</h1>'
-        f'<p class="ti-masthead__tagline">{escape(TAGLINE.rstrip("."))}</p></div></section>'
+        f'<div class="ti-masthead__copy"><h1 class="ti-masthead__wordmark" id="ti-masthead-wordmark">{escape(title)}</h1>'
+        f'<p class="ti-masthead__tagline">{line}</p></div></section>'
     )
-
-
 
 
 def _post(page) -> str:
@@ -194,10 +188,6 @@ def _post(page) -> str:
         f'{figure}<div class="ti-article__body">{article_body(page.fragment)}</div></article>'
         '<p class="ti-article__back"><a class="ti-secondary-button" href="/">Back to the feed</a></p>'
     )
-
-
-
-
 
 
 def page_body(page):
