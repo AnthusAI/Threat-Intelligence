@@ -1,12 +1,13 @@
 """Threat Intelligence on the standard Papyrus front end: the parts that are this publication's own.
 
 Settings are in projection.json and the look is css/site-theme.css. What lives here is the page chrome (header,
-masthead, footer), the line drawings that stand in for a cover, and the post page with its pictogram figure. The front page and
+masthead, footer), the line drawings that stand in for a cover, and the article and post page (pictogram figure, revision history, related rail). The front page and
 the index pages are Papyrus's standard front layout (pages/*.md); the theme styles it.
 """
 
 from __future__ import annotations
 
+import re
 from datetime import datetime
 from html import escape
 
@@ -177,17 +178,116 @@ def _masthead(title: str = NAME, dek: str = "") -> str:
 
 
 def _post(page) -> str:
+    """An article or post page laid out like Machines on Machines: the text with its concepts and public revision history, and beside it on a wide
+    window (under it on a narrow one) the related Stories and the related References."""
     entry = page.entry
     desk = f"<span>{escape(_desk(entry))}</span>" if _desk(entry) else ""
     dek = f'<p class="ti-article__dek">{escape(entry.summary_text)}</p>' if entry.summary_text else ""
     figure = f'<div class="ti-article__figure ti-post__image">{_plate(entry)}</div>' if _plate(entry) else ""
+    updated_date = page.story_updated_date()
+    body = _with_concepts_before_references(article_body(page.fragment), _concepts(page))
+    rail = _related_rail(page)
+    columns_class = "ti-article__columns ti-article__columns--with-rail" if rail else "ti-article__columns"
     return (
         f'{page.page_actions}<article class="ti-article ti-post"><header class="ti-article__header">'
-        f'<p class="ti-kicker"><a class="ti-kicker__signal" href="/">{"Article" if getattr(entry, "type", "") == "article" else "Post"}</a>{desk}<time datetime="{escape(_published(entry))}">{escape(_date_label(entry))}</time></p>'
+        f'<p class="ti-kicker"><a class="ti-kicker__signal" href="/">{"Article" if getattr(entry, "type", "") == "article" else "Post"}</a>{desk}<time datetime="{escape(_published(entry))}">{escape(_date_label(entry))}</time>{updated_date}</p>'
         f'<h1 class="ti-article__headline ti-post__headline">{escape(entry.title)}</h1>{dek}</header>'
-        f'{figure}<div class="ti-article__body">{article_body(page.fragment)}</div></article>'
+        f'{figure}<div class="{columns_class}"><div class="ti-article__main"><div class="ti-article__body">{body}</div>'
+        f'{page.story_spime(mode="detailed")}</div>{rail}</div></article>'
         '<p class="ti-article__back"><a class="ti-secondary-button" href="/">Back to the feed</a></p>'
     )
+
+
+REFERENCES_HEADING_AND_LIST = re.compile(r'(?:<h2 id="references">[^<]*</h2>\s*)?<ol class="citationslist"><li')
+
+
+def _concepts(page) -> str:
+    """The concept pages the Story is tagged with, the ones the most Stories use first, as a row of links."""
+    concept_links = [link for link in getattr(page, "concept_links", ()) if link.get("href") and link.get("name")]
+    if not concept_links:
+        return ""
+    concept_links.sort(key=lambda link: (-(link.get("stories") or 0), str(link["name"]).casefold()))
+    items = "".join(f'<li><a class="ti-concepts__link" href="{escape(link["href"])}">{escape(link["name"])}</a></li>' for link in concept_links)
+    return f'<section aria-label="Concepts" class="ti-concepts"><ul class="ti-concepts__list">{items}</ul></section>'
+
+
+def _with_concepts_before_references(body: str, concepts: str) -> str:
+    if not concepts:
+        return body
+    references = REFERENCES_HEADING_AND_LIST.search(body)
+    if references is None:
+        return body + concepts
+    return f"{body[:references.start()]}{concepts}{body[references.start():]}"
+
+
+def _root_absolute_picture_path(path):
+    """A stored picture path (`media/assets/<slug>/<file>`) as the address it is served from (`/assets/<slug>/<file>`), so it resolves from any page."""
+    if not path or re.match(r"^(https?:)?//", path) or path.startswith("/"):
+        return path
+    return "/" + (path[len("media/"):] if path.startswith("media/assets/") else path)
+
+
+def _related_story_picture(story) -> str:
+    image = _root_absolute_picture_path(story.get("image"))
+    if image:
+        return f'<span class="ti-related-story__picture"><img alt="" decoding="async" loading="lazy" src="{escape(image)}"/></span>'
+    slug_from_address = str(story.get("url") or "").rstrip("/").rsplit("/", 1)[-1]
+    plate = PLATES.get(slug_from_address, "")
+    return f'<span aria-hidden="true" class="ti-related-story__picture">{plate}</span>' if plate else ""
+
+
+def _related_story_card(story) -> str:
+    summary = f'<span class="ti-related-story__summary">{escape(story["summary"])}</span>' if story.get("summary") else ""
+    date = _date_label_of_stamp(story.get("date") or "")
+    date_line = f'<span class="ti-related-story__date">{escape(date)}</span>' if date else ""
+    return (
+        f'<a class="ti-related-story" href="{escape(story["url"])}">{_related_story_picture(story)}'
+        f'<span class="ti-related-story__text"><span class="ti-related-story__title">{escape(story["title"])}</span>{summary}{date_line}</span></a>'
+    )
+
+
+def _related_reference_tile(reference) -> str:
+    """Somebody else's page: a quiet text tile (the site, the headline, a short summary) that opens in a new tab."""
+    medium_label = "Video" if reference.get("medium") == "video" else ""
+    host_line = " · ".join(part for part in (reference.get("host") or "", medium_label) if part)
+    summary = f'<span class="ti-related-reference__summary">{escape(reference["summary"])}</span>' if reference.get("summary") else ""
+    return (
+        f'<a class="ti-related-reference" href="{escape(reference["url"])}" rel="noopener noreferrer" target="_blank">'
+        f'<span class="ti-related-reference__host">{escape(host_line)}<span aria-hidden="true" class="ti-related-reference__external"> ↗</span>'
+        '<span class="ti-visually-hidden"> (opens in a new tab)</span></span>'
+        f'<span class="ti-related-reference__title">{escape(reference["title"])}</span>{summary}</a>'
+    )
+
+
+def _rail_section(identifier: str, title: str, items_class: str, items: str) -> str:
+    return (
+        f'<section aria-labelledby="{identifier}" class="ti-related-rail__section"><h2 class="ti-related-rail__title" id="{identifier}">{escape(title)}</h2>'
+        f'<div class="{items_class}">{items}</div></section>'
+    )
+
+
+def _related_rail(page) -> str:
+    """See also (related articles), Posts (related posts) and Related findings (accepted References linked to the Story), each only when there is something in it."""
+    related_stories = [story for story in getattr(page, "related_stories", ()) if story.get("url") and story.get("title")]
+    related_articles = [story for story in related_stories if story.get("type") == "article"]
+    related_posts = [story for story in related_stories if story.get("type") != "article"]
+    related_references = [reference for reference in getattr(page, "related_references", ()) if reference.get("url") and reference.get("title")]
+    sections = []
+    if related_articles:
+        sections.append(_rail_section("ti-see-also", "See also", "ti-related-rail__stories", "".join(_related_story_card(story) for story in related_articles)))
+    if related_posts:
+        sections.append(_rail_section("ti-related-posts", "Posts", "ti-related-rail__stories", "".join(_related_story_card(story) for story in related_posts)))
+    if related_references:
+        sections.append(_rail_section("ti-related-findings", "Related findings", "ti-related-rail__references", "".join(_related_reference_tile(reference) for reference in related_references)))
+    return f'<aside aria-label="Related" class="ti-related-rail">{"".join(sections)}</aside>' if sections else ""
+
+
+def _date_label_of_stamp(stamp: str) -> str:
+    try:
+        day = datetime.fromisoformat(stamp[:10])
+    except ValueError:
+        return ""
+    return f"{day.strftime('%b')} {day.day}, {day.year}"
 
 
 def page_body(page):
