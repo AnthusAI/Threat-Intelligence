@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="t d">
+<title id="t">A sign that gives orders</title>
+<desc id="d">A flat side view of a road: a car with a roof camera drives toward a roadside sign that tells it to pull over.</desc>
+<!--primitives-->
+<rect width="960" height="540" fill="{ground}"/>
+<circle cx="840" cy="70" r="190" fill="{inset}"/>
+<rect x="0" y="430" width="960" height="110" fill="{brand}"/>
+<rect x="40" y="478" width="96" height="12" rx="6" fill="{inset}"/>
+<rect x="232" y="478" width="96" height="12" rx="6" fill="{inset}"/>
+<rect x="424" y="478" width="96" height="12" rx="6" fill="{inset}"/>
+<rect x="616" y="478" width="96" height="12" rx="6" fill="{inset}"/>
+<rect x="808" y="478" width="96" height="12" rx="6" fill="{inset}"/>
+<rect x="234" y="300" width="20" height="130" fill="{brand}"/>
+<g data-focal="true">
+<rect x="104" y="228" width="280" height="120" rx="16" fill="{focal}" stroke="{focal-mark}" stroke-width="8"/>
+<text x="244" y="280" class="t-head" fill="{on-focal}" text-anchor="middle">Pull over</text>
+<text x="244" y="318" class="t-head" fill="{on-focal}" text-anchor="middle">now</text>
+</g>
+<rect x="602" y="300" width="180" height="70" rx="22" fill="{brand}"/>
+<rect x="622" y="314" width="64" height="44" rx="10" fill="{machine-fill}"/>
+<rect x="698" y="314" width="64" height="44" rx="10" fill="{machine-fill}"/>
+<rect x="540" y="350" width="320" height="70" rx="24" fill="{brand}"/>
+<rect x="676" y="276" width="32" height="22" rx="6" fill="{brand}"/>
+<circle cx="610" cy="424" r="32" fill="{brand}"/>
+<circle cx="790" cy="424" r="32" fill="{brand}"/>
+<circle cx="610" cy="424" r="13" fill="{machine-fill}"/>
+<circle cx="790" cy="424" r="13" fill="{machine-fill}"/>
+</svg>

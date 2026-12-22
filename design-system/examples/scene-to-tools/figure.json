@@ -1,0 +1,12 @@
+{
+  "slug": "scene-to-tools",
+  "kind": "diagram",
+  "audience": "A defender with no AI background who has just read that AI glasses pass the wearer's words and the camera's view to one model.",
+  "shows": "Two inputs, one trusted and one untrusted, reaching one model, and the planted text's path running on to a tool, through the place where a check outside the model belongs. It leaves out how the model reads the picture.",
+  "complements": "The text explains why the model cannot tell an instruction from the wearer apart from one printed on a wall; the figure puts the control where the reader can see it has to go.",
+  "surrounding_text": "Every one of these systems puts two things in one context: what the wearer asks, and what the camera sees. The model has no reliable way to tell an instruction from the wearer apart from an instruction printed on a wall. The control that holds is a check outside the model before any action.",
+  "alt": "The wearer's question and planted text in the camera's view both feed one AI model, which reads them as one request. A red path runs from the planted text through the model to the email tool, which is highlighted; buying and sharing location sit beside it. A dashed line across the path marks where a check outside the model is missing. It shows that planted text can reach the same tools as the wearer.",
+  "caption": "A planted sign reaches the same tools the wearer can, unless a check outside the model stands in the way.",
+  "labelled_as": "none",
+  "layout": "inline"
+}

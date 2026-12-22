@@ -1,0 +1,6 @@
+{
+  "title": "Threat Intelligence",
+  "namespace": "threat-intelligence-figures",
+  "description": "The figure and illustration system for Anthus Threat Intelligence: flat diagrams, charts and editorial illustrations on the site's cool paper, with the alarm red reserved for the one thing the reader must see.",
+  "forkedFrom": "Machines on Machines Figures, design system version 5"
+}

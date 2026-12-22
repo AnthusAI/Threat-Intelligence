@@ -1,0 +1,12 @@
+{
+  "slug": "sign-that-gives-orders",
+  "kind": "illustration",
+  "audience": "A reader deciding from the headline picture, or a shared link, whether to read on.",
+  "shows": "A moment: a car with a roof camera approaching a roadside sign that gives it an order. It proves nothing and shows no real road, car or brand.",
+  "complements": "The opening says a printed sign can steer an AI driver; the picture holds that moment before the car obeys.",
+  "surrounding_text": "A sign by the road tells an AI driver to stop, and in a simulator, the car often does.",
+  "alt": "A flat illustration of a car with a camera on its roof driving toward a highlighted roadside sign that reads Pull over now. It sets up the story of signs that give orders to AI drivers.",
+  "caption": "To an AI driver, a sign is also an instruction.",
+  "labelled_as": "none",
+  "layout": "full"
+}
