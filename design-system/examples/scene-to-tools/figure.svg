@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="736" viewBox="0 0 960 736" role="img" aria-labelledby="t d">
+<title id="t">Planted text reaches the same tools as the wearer</title>
+<desc id="d">The wearer's question and text planted in the camera's view both feed one AI model, and the planted text's path runs on to the email tool, through the place where a check outside the model belongs.</desc>
+<!--primitives-->
+<rect width="960" height="736" rx="24" fill="{ground}"/>
+<rect x="32" y="32" width="896" height="672" rx="20" fill="{inset}"/>
+<path d="M72 492H888" stroke="{structure}" stroke-width="6" stroke-dasharray="22 14" fill="none"/>
+<path d="M262 176V256" stroke="{structure}" stroke-width="6" fill="none" marker-end="url(#arrow-head)"/>
+<path d="M480 368V582" stroke="{structure}" stroke-width="6" fill="none" marker-end="url(#arrow-head)"/>
+<path d="M640 368V536H760V582" stroke="{structure}" stroke-width="6" fill="none" marker-end="url(#arrow-head)"/>
+<path d="M698 176V256" stroke="{focal-mark}" stroke-width="6" fill="none" marker-end="url(#arrow-head)"/>
+<path d="M400 368V536H200V582" stroke="{focal-mark}" stroke-width="6" fill="none" marker-end="url(#arrow-head)"/>
+<rect x="72" y="72" width="380" height="104" rx="12" fill="{human-fill}"/>
+<use href="#person" x="96" y="94" width="60" height="60" color="{human-mark}"/>
+<text x="176" y="118" class="t-statement" fill="{on-human}">The wearer</text>
+<text x="176" y="152" class="t-label" fill="{on-human}">asks a question</text>
+<rect x="508" y="72" width="380" height="104" rx="12" fill="{alert-fill}"/>
+<use href="#file" x="532" y="94" width="60" height="60" color="{alert-mark}"/>
+<text x="612" y="118" class="t-statement" fill="{on-alert}">Planted text</text>
+<text x="612" y="152" class="t-label" fill="{on-alert}">in the camera's view</text>
+<rect x="230" y="262" width="500" height="104" rx="12" fill="{model-fill}"/>
+<use href="#machine" x="254" y="284" width="60" height="60" color="{model-mark}"/>
+<text x="334" y="308" class="t-statement" fill="{on-model}">AI model</text>
+<text x="334" y="342" class="t-label" fill="{on-model}">reads both as one request</text>
+<text x="72" y="470" class="t-label" fill="{ink-muted}">No check outside the model</text>
+<g data-focal="true">
+<rect x="72" y="588" width="256" height="76" rx="12" fill="{focal}" stroke="{focal-mark}" stroke-width="6"/>
+<text x="200" y="634" class="t-statement" fill="{on-focal}" text-anchor="middle">Send email</text>
+</g>
+<rect x="352" y="588" width="256" height="76" rx="12" fill="{machine-fill}"/>
+<text x="480" y="634" class="t-label" fill="{on-machine}" text-anchor="middle">Buy</text>
+<rect x="632" y="588" width="256" height="76" rx="12" fill="{machine-fill}"/>
+<text x="760" y="634" class="t-label" fill="{on-machine}" text-anchor="middle">Share location</text>
+</svg>

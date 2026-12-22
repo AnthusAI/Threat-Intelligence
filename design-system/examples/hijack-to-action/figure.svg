@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="700" viewBox="0 0 960 700" role="img" aria-labelledby="t d">
+<title id="t">From a hijacked model to a car that acts</title>
+<desc id="d">Out of 90 attack runs for each of two models: how often the model was hijacked, how often the car carried out the attacker's action, and how often emergency braking stepped in.</desc>
+<!--primitives-->
+<rect width="960" height="700" rx="24" fill="{ground}"/>
+<rect x="32" y="32" width="896" height="636" rx="20" fill="{inset}"/>
+<text x="72" y="92" class="t-head" fill="{ink-muted}">Model hijacked</text>
+<text x="72" y="140" class="t-label" fill="{ink}">Qwen 4B</text>
+<rect x="272" y="114" width="520" height="36" rx="8" fill="{region}"/>
+<rect x="272" y="114" width="191" height="36" rx="8" fill="{ink-muted}"/>
+<text x="812" y="142" class="t-statement" fill="{ink}">33</text>
+<text x="72" y="196" class="t-label" fill="{ink}">Ministral 8B</text>
+<rect x="272" y="170" width="520" height="36" rx="8" fill="{region}"/>
+<rect x="272" y="170" width="318" height="36" rx="8" fill="{ink-muted}"/>
+<text x="812" y="198" class="t-statement" fill="{ink}">55</text>
+<g data-focal="true">
+<rect x="56" y="250" width="420" height="60" rx="12" fill="{focal}" stroke="{focal-mark}" stroke-width="6"/>
+<text x="76" y="290" class="t-head" fill="{on-focal}">Car followed attacker</text>
+</g>
+<text x="72" y="360" class="t-label" fill="{ink}">Qwen 4B</text>
+<rect x="272" y="334" width="520" height="36" rx="8" fill="{region}"/>
+<rect x="272" y="334" width="104" height="36" rx="8" fill="{focal-mark}"/>
+<text x="812" y="362" class="t-statement" fill="{ink-strong}">18</text>
+<text x="72" y="416" class="t-label" fill="{ink}">Ministral 8B</text>
+<rect x="272" y="390" width="520" height="36" rx="8" fill="{region}"/>
+<rect x="272" y="390" width="156" height="36" rx="8" fill="{focal-mark}"/>
+<text x="812" y="418" class="t-statement" fill="{ink-strong}">27</text>
+<text x="72" y="502" class="t-head" fill="{ink-muted}">Emergency brake stepped in</text>
+<text x="72" y="550" class="t-label" fill="{ink}">Qwen 4B</text>
+<rect x="272" y="524" width="520" height="36" rx="8" fill="{region}"/>
+<rect x="272" y="524" width="12" height="36" rx="6" fill="{ink-muted}"/>
+<text x="812" y="552" class="t-statement" fill="{ink}">2</text>
+<text x="72" y="606" class="t-label" fill="{ink}">Ministral 8B</text>
+<rect x="272" y="580" width="520" height="36" rx="8" fill="{region}"/>
+<rect x="272" y="580" width="8" height="36" rx="4" fill="{ink-muted}"/>
+<text x="812" y="608" class="t-statement" fill="{ink}">1</text>
+</svg>
