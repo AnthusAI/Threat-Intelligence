@@ -11,8 +11,9 @@ from datetime import datetime
 from html import escape
 
 from papyrus_content.projection.standard.fragments import article_body
+from papyrus_content.story_public_id import public_id_of
 
-from pictograms import MASTHEAD_WEB, PLATES
+from pictograms import MASTHEAD_WEB, PLATES, STORY_PLATES
 
 NAME = "Threat Intelligence"
 TAGLINE = "Practical advice for staying secure as the threat landscape shifts."
@@ -70,7 +71,7 @@ def _desk(entry) -> str:
 
 
 def _plate(entry) -> str:
-    return PLATES.get(entry.slug, "")
+    return PLATES.get(entry.slug) or STORY_PLATES.get(public_id_of(entry.summary), "")
 
 
 # ---------------------------------------------------------------------------------------------------- chrome
