@@ -17,6 +17,11 @@
   --slab: #0a0a0a;
   --on-slab: #ffffff;
   --on-slab-muted: #b0b0b0;
+  --opening: #d4d4d4;
+  --on-opening: #0a0a0a;
+  --on-opening-muted: #4a4a4a;
+  --logo-block: #ffffff;
+  --on-logo-block: #0a0a0a;
   --plate-black: #0a0a0a;
   --plate-ink: #0a0a0a;
   --plate-grey: #e6e6e3;
@@ -66,9 +71,14 @@
   --ink-muted: #b0b0b0;
   --hairline: #3d3d3d;
   --red-ink: #ff5a52;
-  --slab: #f5f5f3;
-  --on-slab: #0a0a0a;
-  --on-slab-muted: #595959;
+  --slab: #333333;
+  --on-slab: #f5f5f3;
+  --on-slab-muted: #bdbdbd;
+  --opening: #333333;
+  --on-opening: #f5f5f3;
+  --on-opening-muted: #bdbdbd;
+  --logo-block: #0a0a0a;
+  --on-logo-block: #f5f5f3;
   --plate-black: #262626;
   --plate-grey: #d9d9d5;
   --focus: #f5f5f3;
@@ -83,9 +93,14 @@
     --ink-muted: #b0b0b0;
     --hairline: #3d3d3d;
     --red-ink: #ff5a52;
-    --slab: #f5f5f3;
-    --on-slab: #0a0a0a;
-    --on-slab-muted: #595959;
+    --slab: #333333;
+    --on-slab: #f5f5f3;
+    --on-slab-muted: #bdbdbd;
+    --opening: #333333;
+    --on-opening: #f5f5f3;
+    --on-opening-muted: #bdbdbd;
+    --logo-block: #0a0a0a;
+    --on-logo-block: #f5f5f3;
     --plate-black: #262626;
     --plate-grey: #d9d9d5;
     --focus: #f5f5f3;
@@ -159,14 +174,14 @@ body.ti-site {
 /* Anton's letters sit high in their line, so the space above and below them is set unequal here to look equal */
 .ti-logo { display: inline-flex; font: 400 1em/1 var(--font-display); text-transform: uppercase; white-space: nowrap; }
 .ti-logo > span { padding: 0.2em 0.24em 0.18em; background: var(--red); color: var(--on-red); }
-.ti-logo > span + span { background: var(--on-slab); color: var(--slab); }
+.ti-logo > span + span { background: var(--logo-block); color: var(--on-logo-block); }
 /* The two words sit closer to each other than to the ends */
 .ti-site .ti-logo > span:first-child { padding-inline-end: 0.11em; }
 .ti-site .ti-logo > span:last-child { padding-inline-start: 0.11em; }
 
 .ti-site-icon { display: inline-grid; grid-template-columns: 1fr 1fr; width: 1em; height: 1em; overflow: hidden; }
 .ti-site-icon > span { display: grid; place-items: center; padding-top: 0.05em; background: var(--red); color: var(--on-red); font: 400 0.75em/1 var(--font-display); }
-.ti-site-icon > span + span { background: var(--on-slab); color: var(--slab); }
+.ti-site-icon > span + span { background: var(--logo-block); color: var(--on-logo-block); }
 
 .ti-logo-stack { display: block; container-type: inline-size; font-family: var(--font-display); text-align: center; text-transform: uppercase; white-space: nowrap; }
 .ti-logo-stack > span { display: block; padding: 0.1em 0 0.079em; background: var(--red); color: var(--on-red); font-size: 32.4cqw; line-height: 1.02; }
@@ -269,7 +284,8 @@ body.ti-site {
 /* ------------------------------------------------------------------ Story */
 
 .ti-site > main:has(> .ti-article) { padding: 0; }
-.ti-opening { background: var(--slab); color: var(--on-slab); }
+/* Light by day and dark by night, like the page, inside a frame that is dark in both */
+.ti-opening { --on-slab: var(--on-opening); --on-slab-muted: var(--on-opening-muted); background: var(--opening); color: var(--on-opening); }
 .ti-opening__words { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); padding: var(--space-4) var(--gutter); }
 .ti-opening__section { font-size: 0.9375rem; font-weight: 700; }
 .ti-opening__section a { display: inline-flex; min-height: 44px; align-items: center; margin-block: -10px; text-decoration: none; }
