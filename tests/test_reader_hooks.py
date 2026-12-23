@@ -76,6 +76,19 @@ class SectionLinks(unittest.TestCase):
         self.assertEqual(hooks._front_page_sections(page_of(article("lead", "ai"), article("a", "aws"), article("b", "azure"), article("c", "aws"))), ["aws", "azure"])
 
 
+class SectionNames(unittest.TestCase):
+    def test_a_section_the_newsroom_adds_is_named_without_hyphens(self):
+        self.assertEqual(hooks._section_name("threat-models"), "Threat Models")
+        self.assertEqual(hooks._section_name("aws"), "AWS")
+        self.assertEqual(hooks._section_name(""), "")
+        self.assertEqual(hooks.card_kicker(article("a", "threat-models"), None), "Threat Models")
+
+    def test_section_headings_have_the_same_names_and_other_headings_are_unchanged(self):
+        heading = '<h2 class="papyrus-group-title">{}</h2>'
+        self.assertEqual(hooks.page_finish(heading.format("threat-models") + heading.format("ai"), None), heading.format("Threat Models") + heading.format("AI"))
+        self.assertEqual(hooks.page_finish(heading.format("More stories"), None), heading.format("More stories"))
+
+
 class TheUpdatedDate(unittest.TestCase):
     def test_it_has_the_same_format_as_the_published_date(self):
         markup = '<span class="spime-updated">Updated <time class="spime-updated-date" datetime="2026-12-23T01:41:20.000Z">December 23, 2026</time></span>'
