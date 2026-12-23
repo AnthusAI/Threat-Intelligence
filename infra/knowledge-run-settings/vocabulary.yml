@@ -1,0 +1,61 @@
+version: 1
+publication: threat-intelligence
+description: a publication of practical security advice about AI systems, covering AI agents, robots and vehicles, models and their data, security incidents, cloud access and games
+entity_kinds:
+  - key: attack_technique
+    label: attack technique
+    what: a named way of attacking software, an AI system or the people who use it, such as prompt injection, data poisoning or jailbreaking
+    not_for: one particular incident, a defence, a flaw in one product, or a general word such as attack or threat
+  - key: defense
+    label: defense or security control
+    what: a named security control, safeguard, defensive method or hardening practice
+    not_for: a product that provides the control, an attack, or general advice with no name of its own
+  - key: vulnerability
+    label: vulnerability
+    what: one specific documented flaw, usually with a CVE number or a public name
+    not_for: a whole class of flaws, an attack technique, or the product that has the flaw
+  - key: incident
+    label: security incident
+    what: one specific real event in which a system, a company or its users were attacked or exposed
+    not_for: a laboratory demonstration, an attack technique, or a trend across many events
+  - key: threat_actor
+    label: threat group or campaign
+    what: a named group or campaign that carries out attacks
+    not_for: a security company, a researcher, or attackers in general
+  - key: organization
+    label: company, lab, agency or university
+    what: a named company, AI lab, government agency, standards body, university or research group
+    not_for: a product the organization makes, an individual person, or a generic group of people
+  - key: product
+    label: product, service or tool
+    what: a named software product, cloud service, framework, library, device or developer tool
+    not_for: the company that makes it, an AI model, or a protocol
+  - key: model
+    label: AI model or model family
+    what: a named AI model or series of models
+    not_for: a product that merely uses a model, or the company that trained it
+  - key: standard
+    label: standard, protocol or framework
+    what: a named protocol, specification, regulation or security framework
+    not_for: a software library, or a general practice with no published document
+  - key: benchmark
+    label: benchmark or dataset
+    what: a named benchmark, test suite or dataset used to measure or train systems
+    not_for: a measurement taken with it, or the paper that introduced it when the paper itself is the subject
+  - key: topic
+    label: security topic or concept
+    what: an established topic or concept in the security of AI and software, specific enough to be a subject of its own
+    not_for: an ordinary word or phrase, a generic adjective or action, or a detail of one document
+relation_types:
+  - key: made_by
+    label: made by
+  - key: built_on
+    label: built on
+  - key: member_of
+    label: member of
+  - key: affects
+    label: affects
+  - key: mitigated_by
+    label: mitigated by
+  - key: measured_by
+    label: measured by
