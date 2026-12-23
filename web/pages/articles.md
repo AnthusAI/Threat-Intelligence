@@ -1,6 +1,6 @@
 ::band{size="bare"}
 
-::include{kind="block" name="ti-masthead" title="Articles" dek="The top articles in each section."}
+::include{kind="block" name="ti-page-title" title="Articles" dek="The top articles in each section."}
 
 ::include{kind="top" type="article"}
 

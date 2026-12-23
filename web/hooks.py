@@ -1,8 +1,8 @@
 """Threat Intelligence on the standard Papyrus front end: the parts that are this publication's own.
 
-Settings are in projection.json and the look is css/site-theme.css. What lives here is the page chrome (header,
-masthead, footer), the line drawings that stand in for a cover, and the article and post page (pictogram figure, revision history, related rail). The front page and
-the index pages are Papyrus's standard front layout (pages/*.md); the theme styles it.
+Settings are in projection.json and the look is css/site-theme.css. What lives here is the page chrome (the name down the left edge, the section links,
+the brand card, the footer), the plates that stand in for a cover, Check now, and the article and post page. The front page and the index pages are
+Papyrus's standard front layout (pages/*.md), which this site shares with Machines on Machines; the theme styles it.
 """
 
 from __future__ import annotations
@@ -13,7 +13,7 @@ from html import escape
 
 from papyrus_content.projection.standard.fragments import article_body
 
-from pictograms import MASTHEAD_WEB, PLATES
+from plates import PLATES, PUBLICATION_PLATE
 
 NAME = "Threat Intelligence"
 TAGLINE = "Practical advice for staying secure as the threat landscape shifts."
@@ -28,13 +28,18 @@ PRE_PAINT_THEME_SCRIPT = (
     "catch(e){document.documentElement.setAttribute('data-theme','system');}})();" % THEME_STORAGE_KEY
 )
 
-BRAND_MARK = (
-    '<svg aria-hidden="true" class="brand-web-mark" height="{size}" viewBox="0 0 20 20" width="{size}">'
-    '<g class="f-none s-line" stroke-width="1"><polygon points="18,10 15.66,15.66 10,18 4.34,15.66 2,10 4.34,4.34 10,2 15.66,4.34"/>'
-    '<polygon points="14,10 12.83,12.83 10,14 7.17,12.83 6,10 7.17,7.17 10,6 12.83,7.17"/>'
-    '<path d="M2 10H18M10 2V18M4.34 4.34L15.66 15.66M15.66 4.34L4.34 15.66"/></g>'
-    '<circle class="f-signal" cx="15.66" cy="15.66" r="2.4"/></svg>'
+LOGO = '<span class="ti-logo"><span>Threat</span><span>Intelligence</span></span>'
+STACKED_LOGO = '<span class="ti-logo-stack"><span>Threat</span><span>Intelligence</span></span>'
+SITE_ICON = '<span aria-hidden="true" class="ti-site-icon"><span>T</span><span>I</span></span>'
+
+# Check now on the front page. A Story's own `checks` list in its front matter wins; until one has it, these stand, while the Story they come from is published.
+FRONT_PAGE_CHECKS_STORY = "the-balance-of-power-is-shifting"
+FRONT_PAGE_CHECKS = (
+    "Find the controls whose real justification is that attackers give up.",
+    "Sort your controls honestly. Which ones reduce nuisance, and which can survive a capable adversary?",
+    "Reread every threat model that says \u201conly a nation-state could do this\u201d and ask which part still requires one.",
 )
+FRONT_PAGE_CHECKS_LIMIT = 3
 
 THEME_ICONS = {
     "system": '<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-width="1.5" viewBox="0 0 16 16" width="16"><rect height="9" rx="1.5" width="12" x="2" y="2.5"/><path d="M5.5 14h5M8 11.5V14" stroke-linecap="round"/></svg>',
@@ -43,19 +48,19 @@ THEME_ICONS = {
 }
 
 
-def _date_label(entry) -> str:
+def _full_date(stamp) -> str:
     try:
-        day = datetime.fromisoformat(entry.date[:10])
+        day = datetime.fromisoformat(str(stamp or "")[:10])
     except ValueError:
         return ""
-    return f"{day.strftime('%b')} {day.day}"
+    return f"{day.day} {day.strftime('%B')} {day.year}"
 
 
 def _published(entry) -> str:
     return entry.summary.published_at or entry.date
 
 
-DESKS = {
+SECTION_LABELS = {
     "ai": "AI",
     "aws": "AWS",
     "azure": "Azure",
@@ -65,16 +70,13 @@ DESKS = {
 }
 
 
-def _desk(entry) -> str:
+def _section_label(entry) -> str:
     """The topic the Story is about. Pages live under their type, so the topic is the stored section, not the page group."""
-    return DESKS.get(entry.topic or "", "")
+    return SECTION_LABELS.get(entry.topic or "", "")
 
 
 def _plate(entry) -> str:
     return PLATES.get(entry.slug, "")
-
-
-PLACEHOLDER_PLATE = f'<div class="figure-plate pictogram-plate"><span class="pictogram-plate__placeholder-mark">{BRAND_MARK.format(size=96)}</span></div>'
 
 
 # ---------------------------------------------------------------------------------------------------- chrome
@@ -87,28 +89,43 @@ def _theme_switch() -> str:
     return f'<div aria-label="Theme" class="ti-theme-switch" role="group">{buttons}</div>'
 
 
-def _footer_inner() -> str:
+def _front_page_sections(page) -> list[str]:
+    """The sections with a place of their own on the front page, in its order. The Story in the lead is not shown again under its section."""
+    articles = page.ranked([entry for entry in page.entries if entry.type == "article" and entry.url])
+    return list(dict.fromkeys(entry.topic for entry in articles[1:] if entry.topic))
+
+
+def _header(page) -> str:
+    """The top of every page: the name down the left edge, which a narrow window replaces with the logo above the section links, and the links themselves."""
+    links = "".join(
+        f'<li><a href="/#section-{escape(topic)}">{escape(SECTION_LABELS.get(topic, topic.title()))}</a></li>' for topic in _front_page_sections(page)
+    )
+    sections = f'<nav aria-label="Sections" class="ti-section-links"><ul>{links}</ul></nav>' if links else ""
     return (
-        '<div class="ti-site-footer"><div class="ti-site-footer__columns"><div class="ti-site-footer__about">'
-        f'<a aria-label="Anthus AI Solutions, Threat Intelligence home" class="ti-site-footer__brand" href="/">{BRAND_MARK.format(size=24)}<span>Anthus Threat Intelligence</span></a>'
-        f'<p class="ti-site-footer__description">{escape(TAGLINE)}<br/>Published by Anthus AI Solutions.</p>'
-        f'{_theme_switch()}</div>'
-        '<nav aria-label="Footer" class="ti-site-footer__links"><ul class="ti-site-footer__utility-links">'
-        '<li><a href="/">Posts</a></li><li><a href="/feed.xml">RSS feed</a></li><li><a class="ti-text-button" href="/newsroom">Log in</a></li>'
-        '<li><a href="https://anth.us/privacy/">Privacy</a></li><li><a href="#cookie-settings">Cookie settings</a></li>'
-        '</ul></nav></div>'
-        f'<p aria-hidden="true" class="ti-site-footer__wordmark">{NAME}</p></div>'
+        f'<header class="ti-header"><div class="ti-spine"><a aria-label="{NAME}, home" class="ti-spine__home" href="/">{SITE_ICON}</a>'
+        f'<span aria-hidden="true" class="ti-spine__name">{LOGO}</span></div>'
+        f'<a aria-label="{NAME}, home" class="ti-narrow-logo" href="/">{LOGO}</a>{sections}</header>'
     )
 
 
-def _footer() -> str:
-    return f'<footer>{_footer_inner()}</footer>'
-
-
-def _shell(main: str) -> str:
+def _footer_inner(page) -> str:
+    listed_types = {entry.type for entry in page.entries if entry.url}
+    indexes = "".join(f'<li><a href="/{base}/">{label}</a></li>' for kind, base, label in (("article", "articles", "Articles"), ("post", "posts", "Posts")) if kind in listed_types)
     return (
-        '<a class="ti-skip-link" href="#main">Skip to content</a>'
-        f'<div class="ti-container"><main id="main">{main}</main>{_footer()}</div>'
+        '<div class="ti-site-footer"><div class="ti-site-footer__about">'
+        f'<a aria-label="{NAME}, home" class="ti-site-footer__brand" href="/">{LOGO}</a>'
+        f'<p>{escape(TAGLINE)} Published by Anthus AI Solutions.</p></div>'
+        f'<div class="ti-site-footer__controls"><nav aria-label="Footer"><ul class="ti-site-footer__links">{indexes}'
+        '<li><a href="/feed.xml">RSS feed</a></li><li><a href="/newsroom">Log in</a></li>'
+        '<li><a href="https://anth.us/privacy/">Privacy</a></li><li><a href="#cookie-settings">Cookie settings</a></li>'
+        f'</ul></nav>{_theme_switch()}</div></div>'
+    )
+
+
+def _shell(page, main: str) -> str:
+    return (
+        f'<a class="markus-skip-link" href="#main">Skip to main content</a>{_header(page)}'
+        f'<main id="main">{main}</main><footer class="markus-site-footer">{_footer_inner(page)}</footer>'
     )
 
 
@@ -117,84 +134,147 @@ def head_extra(page) -> str:
 
 
 def body_class(page) -> str:
-    return "ti-site"
+    return "ti-site ti-front-page" if getattr(page, "custom_id", None) == "home" or page.path == "/" else "ti-site"
 
 
 # ---------------------------------------------------------------------------------------------------- pages
 
 def card_picture(entry, page) -> str:
-    """The picture of a Story with no stored cover: its line drawing, or the publication's web on the same dot-grid plate."""
-    return _plate(entry) or PLACEHOLDER_PLATE
+    """The picture of a Story with no stored cover: its plate, or the publication's own."""
+    return _plate(entry) or PUBLICATION_PLATE
 
 
 def card_kicker(entry, page) -> str:
-    return _desk(entry)
+    return _section_label(entry)
 
 
-def _sections_panel(page) -> str:
-    """The front page's side column: the sections under the lead, each a link to its place on the page, on the dot grid. The Story in the lead is not counted twice."""
-    articles = page.ranked([entry for entry in page.entries if entry.type == "article" and entry.url])
-    lead = next(iter(articles), None)
-    counts: dict[str, int] = {}
-    for entry in articles:
-        if entry.topic and entry is not lead:
-            counts[entry.topic] = counts.get(entry.topic, 0) + 1
-    if not counts:
+def _check_now(items, source: str = "") -> str:
+    """The red box of things to do. ``items`` are markup."""
+    if not items:
         return ""
-    rows = "".join(
-        f'<li><a href="#section-{escape(topic)}"><span class="ti-sections__name">{escape(DESKS.get(topic, topic))}</span>'
-        f'<span class="ti-sections__count">{count}</span></a></li>'
-        for topic, count in counts.items()
-    )
-    return f'<nav aria-label="Sections" class="ti-sections figure-plate"><h2 class="ti-sections__label">Sections</h2><ul>{rows}</ul>{BRAND_MARK.format(size=320)}</nav>'
+    rows = "".join(f"<li>{item}</li>" for item in items)
+    return f'<section aria-labelledby="ti-check-now" class="ti-check-now"><h2 id="ti-check-now">Check now</h2><ul>{rows}</ul>{source}</section>'
+
+
+def _front_page_checks(page) -> str:
+    articles = page.ranked([entry for entry in page.entries if entry.type == "article" and entry.url])
+    for entry in articles:
+        declared = entry.data.get("checks")
+        if isinstance(declared, (list, tuple)) and declared:
+            return _check_now_from(entry, declared)
+    source = next((entry for entry in articles if entry.slug == FRONT_PAGE_CHECKS_STORY), None)
+    return _check_now_from(source, FRONT_PAGE_CHECKS) if source else ""
+
+
+def _check_now_from(entry, checks) -> str:
+    link = f'<p class="ti-check-now__source">From <a href="{escape(entry.url)}">{escape(entry.title)}</a></p>'
+    return _check_now([escape(str(check)) for check in checks[:FRONT_PAGE_CHECKS_LIMIT]], link)
+
+
+def _front_page_side(page) -> str:
+    """Beside the lead: the brand card in the top right corner, what the site is for, and Check now."""
+    return f'<div class="ti-side"><a aria-label="{NAME}, home" class="ti-brand-card" href="/">{STACKED_LOGO}</a><p class="ti-purpose">{escape(TAGLINE)}</p>{_front_page_checks(page)}</div>'
+
+
+def _page_title(title: str, dek: str) -> str:
+    """An index page's name. The front page's is there for assistive technology only, since the brand card and the name down the edge show it."""
+    if not title:
+        return f'<h1 class="ti-visually-hidden">{NAME}</h1>'
+    line = f"<p>{escape(dek)}</p>" if dek else ""
+    return f'<header class="ti-page-title"><h1>{escape(title)}</h1>{line}</header>'
 
 
 def block(name, attributes, page) -> str:
-    if name == "ti-masthead":
-        return _masthead(attributes.get("title", NAME), attributes.get("dek", ""))
-    if name == "ti-sections":
-        return _sections_panel(page)
+    if name == "ti-page-title":
+        return _page_title(attributes.get("title", ""), attributes.get("dek", ""))
+    if name == "ti-side":
+        return _front_page_side(page)
     return ""
 
 
 def masthead(page) -> str:
-    """No header bar: the brand, Posts, Log in and the theme switch live in the footer, so the page starts with the masthead's web."""
-    return ""
+    return _header(page)
 
 
 def footer(page) -> str:
-    return _footer_inner()
+    return _footer_inner(page)
 
 
-def _masthead(title: str = NAME, dek: str = "") -> str:
-    """The network drawing at the top edge with the page's title beside it. An index page's title sits in the same place as the publication's name on the front page."""
-    line = f'<a href="/">{NAME}</a>. {escape(dek)}' if dek else escape(TAGLINE.rstrip("."))
-    return (
-        '<section aria-labelledby="ti-masthead-wordmark" class="ti-masthead"><div class="ti-masthead__web">'
-        f'<div aria-hidden="true" class="blog-page-background">{MASTHEAD_WEB}</div></div>'
-        f'<div class="ti-masthead__copy"><h1 class="ti-masthead__wordmark" id="ti-masthead-wordmark">{escape(title)}</h1>'
-        f'<p class="ti-masthead__tagline">{line}</p></div></section>'
-    )
+OPENING_PICTURE = re.compile(r'^(\s*(?:<style>.*?</style>\s*)*)(<figure class="papyrus-image\b.*?</figure>)', re.S)
+CHECK_PARAGRAPH = re.compile(r"<p>(?:<strong>)?What to check now:\s*(?:</strong>)?\s*(.*?)</p>\s*", re.S)
+CLOSING_CHECKS = re.compile(r'<h2 id="checks-to-run[^"]*">[^<]*</h2>\s*<ul>((?:(?!<ul|<ol).)*?)</ul>\s*', re.S)
+LIST_ENTRY = re.compile(r"<li>(.*?)</li>", re.S)
+FIRST_SENTENCE = re.compile(r"^([^<]{20,}?[.?!])\s+(?=[A-Z<])")
+LONG_HEADLINE_CHARACTERS = 48
+
+
+def _split_opening_picture(body: str) -> tuple[str, str]:
+    """The picture a Story's text starts with, and the text without it."""
+    found = OPENING_PICTURE.match(body)
+    if found is None:
+        return "", body
+    picture = found.group(2).replace('loading="lazy"', 'loading="eager"').replace("(max-width: 48rem) 100vw, 48rem", "(max-width: 67.5rem) 100vw, 66vw")
+    return picture, found.group(1) + body[found.end():]
+
+
+def _check_item(text: str) -> str:
+    """One check: the first letter is a capital, since the words before it are gone, and the first sentence is what to do."""
+    text = text.strip()
+    text = text[:1].upper() + text[1:]
+    sentence = FIRST_SENTENCE.match(text)
+    return f"<strong>{sentence.group(1)}</strong> {text[sentence.end():]}" if sentence else text if text.startswith("<strong>") else f"<strong>{text}</strong>"
+
+
+def _split_checks(body: str) -> tuple[list[str], str]:
+    """The checks a Story asks its reader to run, and the text without them: its "What to check now:" paragraphs, then the list under a closing "Checks to run" heading."""
+    checks = CHECK_PARAGRAPH.findall(body)
+    body = CHECK_PARAGRAPH.sub("", body)
+    closing = CLOSING_CHECKS.search(body)
+    if closing is not None:
+        checks += LIST_ENTRY.findall(closing.group(1))
+        body = body[:closing.start()] + body[closing.end():]
+    return [_check_item(check) for check in checks], body
+
+
+def _opening_picture(entry, picture_from_text: str) -> str:
+    if picture_from_text:
+        return picture_from_text
+    image = _root_absolute_picture_path(entry.image)
+    if not image:
+        return _plate(entry) or PUBLICATION_PLATE
+    if not entry.image_dark:
+        return f'<img alt="" src="{escape(image)}"/>'
+    dark = _root_absolute_picture_path(entry.image_dark)
+    return f'<img alt="" class="ti-only-light" src="{escape(image)}"/><img alt="" class="ti-only-dark" src="{escape(dark)}"/>'
 
 
 def _post(page) -> str:
-    """An article or post page laid out like Machines on Machines: the text with its concepts and public revision history, and beside it on a wide
-    window (under it on a narrow one) the related Stories and the related References."""
+    """An article or post: the headline beside the whole picture, then the text with Check now and the related Stories and References in the third column,
+    and under the text its concepts, references and public revision history."""
     entry = page.entry
-    desk = f"<span>{escape(_desk(entry))}</span>" if _desk(entry) else ""
-    dek = f'<p class="ti-article__dek">{escape(entry.summary_text)}</p>' if entry.summary_text else ""
-    figure = f'<div class="ti-article__figure ti-post__image">{_plate(entry)}</div>' if _plate(entry) else ""
-    updated_date = page.story_updated_date()
-    body = _with_concepts_before_references(article_body(page.fragment), _concepts(page))
-    rail = _related_rail(page)
-    columns_class = "ti-article__columns ti-article__columns--with-rail" if rail else "ti-article__columns"
+    section = _section_label(entry)
+    kicker = (
+        f'<a href="/#section-{escape(entry.topic)}">{escape(section)}</a>' if section and entry.topic in _front_page_sections(page)
+        else escape(section or ("Article" if entry.type == "article" else "Post"))
+    )
+    dek = f'<p class="ti-opening__dek">{escape(entry.summary_text)}</p>' if entry.summary_text else ""
+    authors = " and ".join(entry.authors) or "Anthus AI Solutions"
+    published = _published(entry)
+    long_headline = " ti-opening__headline--long" if len(entry.title) > LONG_HEADLINE_CHARACTERS else ""
+    picture, body = _split_opening_picture(article_body(page.fragment))
+    checks, body = _split_checks(body)
+    text, references = _split_references(body)
+    after_text = f'{_concepts(page)}{references}{page.story_spime(mode="detailed")}'
+    rail = _check_now(checks) + _related_rail(page)
     return (
-        f'{page.page_actions}<article class="ti-article ti-post"><header class="ti-article__header">'
-        f'<p class="ti-kicker"><a class="ti-kicker__signal" href="/">{"Article" if getattr(entry, "type", "") == "article" else "Post"}</a>{desk}<time datetime="{escape(_published(entry))}">{escape(_date_label(entry))}</time>{updated_date}</p>'
-        f'<h1 class="ti-article__headline ti-post__headline">{escape(entry.title)}</h1>{dek}</header>'
-        f'{figure}<div class="{columns_class}"><div class="ti-article__main"><div class="ti-article__body">{body}</div>'
-        f'{page.story_spime(mode="detailed")}</div>{rail}</div></article>'
-        '<p class="ti-article__back"><a class="ti-secondary-button" href="/">Back to the feed</a></p>'
+        '<article class="ti-article"><header class="ti-opening"><div class="ti-opening__words">'
+        f'<p class="ti-opening__section">{kicker}</p><h1 class="ti-opening__headline{long_headline}">{escape(entry.title)}</h1>{dek}'
+        f'<p class="ti-opening__meta">{escape(authors)}. <time datetime="{escape(published)}">{escape(_full_date(published))}</time>. {page.story_updated_date("%-d %B %Y")}</p></div>'
+        f'<div class="ti-opening__picture">{_opening_picture(entry, picture)}</div></header>'
+        f'<div class="ti-article__columns">{page.page_actions}<div class="ti-article__body">{text}</div>'
+        + (f'<div class="ti-article__rail">{rail}</div>' if rail else "")
+        + (f'<div class="ti-article__after">{after_text}</div>' if after_text else "")
+        + "</div></article>"
     )
 
 
@@ -211,13 +291,10 @@ def _concepts(page) -> str:
     return f'<section aria-label="Concepts" class="ti-concepts"><ul class="ti-concepts__list">{items}</ul></section>'
 
 
-def _with_concepts_before_references(body: str, concepts: str) -> str:
-    if not concepts:
-        return body
+def _split_references(body: str) -> tuple[str, str]:
+    """The text, and the References list with its heading, which stands after the text and its concepts."""
     references = REFERENCES_HEADING_AND_LIST.search(body)
-    if references is None:
-        return body + concepts
-    return f"{body[:references.start()]}{concepts}{body[references.start():]}"
+    return (body, "") if references is None else (body[:references.start()], body[references.start():])
 
 
 def _root_absolute_picture_path(path):
@@ -232,13 +309,12 @@ def _related_story_picture(story) -> str:
     if image:
         return f'<span class="ti-related-story__picture"><img alt="" decoding="async" loading="lazy" src="{escape(image)}"/></span>'
     slug_from_address = str(story.get("url") or "").rstrip("/").rsplit("/", 1)[-1]
-    plate = PLATES.get(slug_from_address, "")
-    return f'<span aria-hidden="true" class="ti-related-story__picture">{plate}</span>' if plate else ""
+    return f'<span aria-hidden="true" class="ti-related-story__picture">{PLATES.get(slug_from_address, PUBLICATION_PLATE)}</span>'
 
 
 def _related_story_card(story) -> str:
     summary = f'<span class="ti-related-story__summary">{escape(story["summary"])}</span>' if story.get("summary") else ""
-    date = _date_label_of_stamp(story.get("date") or "")
+    date = _full_date(story.get("date"))
     date_line = f'<span class="ti-related-story__date">{escape(date)}</span>' if date else ""
     return (
         f'<a class="ti-related-story" href="{escape(story["url"])}">{_related_story_picture(story)}'
@@ -282,15 +358,7 @@ def _related_rail(page) -> str:
     return f'<aside aria-label="Related" class="ti-related-rail">{"".join(sections)}</aside>' if sections else ""
 
 
-def _date_label_of_stamp(stamp: str) -> str:
-    try:
-        day = datetime.fromisoformat(stamp[:10])
-    except ValueError:
-        return ""
-    return f"{day.strftime('%b')} {day.day}, {day.year}"
-
-
 def page_body(page):
     if page.kind == "item":
-        return _shell(_post(page))
+        return _shell(page, _post(page))
     return None
