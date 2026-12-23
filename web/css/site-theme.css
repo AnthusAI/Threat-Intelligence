@@ -275,7 +275,8 @@ body.ti-site {
 /* ------------------------------------------------------------------ Story */
 
 .ti-site > main:has(> .ti-article) { padding: 0; }
-.ti-opening { background: var(--slab); color: var(--on-slab); }
+/* Dark grey in both themes, so by day it stands apart from the black frame around it */
+.ti-opening { --on-slab-muted: #bdbdbd; background: #333333; color: var(--on-slab); }
 .ti-opening__words { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); padding: var(--space-4) var(--gutter); }
 .ti-opening__section { font-size: 0.9375rem; font-weight: 700; }
 .ti-opening__section a { display: inline-flex; min-height: 44px; align-items: center; margin-block: -10px; text-decoration: none; }
