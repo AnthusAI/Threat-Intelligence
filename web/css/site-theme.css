@@ -169,6 +169,12 @@ body.ti-site {
   :root:not([data-theme="light"], [data-theme="dark"]) .markus-card-image-night { display: contents; }
 }
 
+/* A picture in a story, whose theme follows the device. Papyrus's own rule covers a chosen theme, but not the "system" one this site sets */
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] .papyrus-image-light { display: none; }
+  :root[data-theme="system"] .papyrus-image-dark { display: revert; }
+}
+
 /* ------------------------------------------------------------------ Name and plates */
 
 /* Anton's letters sit high in their line, so the space above and below them is set unequal here to look equal */

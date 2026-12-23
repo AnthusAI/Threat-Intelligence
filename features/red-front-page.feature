@@ -24,6 +24,11 @@ Feature: Threat Intelligence looks like a front page on a day when something has
     Then the front page opens at its AWS section
     And a section with no article of its own on the front page has no link
 
+  Scenario: A section the newsroom adds has a readable name everywhere
+    Given published articles in a new section stored as "threat-models"
+    When I open "/", "/articles/" or one of those articles
+    Then the section link, the section heading and the label on its stories all say "Threat Models", with no hyphen
+
   Scenario: A section with nothing featured still has one large story
     Given a section of three articles outside their display windows
     When I open "/"
@@ -34,6 +39,7 @@ Feature: Threat Intelligence looks like a front page on a day when something has
     Then a lead, a card, a thumbnail, a story opening and a related story show the whole picture at every width
     And an article with a stored cover shows the cover
     And a cover with a day and a night version shows only the one for the theme in use
+    And so does a picture inside a story, its opening picture included, when the theme follows the device as well as when the reader chose it
     And an article with none shows its flat plate from web/plates.py
     And an article with neither shows the publication's own plate
 
