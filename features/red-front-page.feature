@@ -33,6 +33,7 @@ Feature: Threat Intelligence looks like a front page on a day when something has
   Scenario: Every picture is 16:9 and shown whole
     Then a lead, a card, a thumbnail, a story opening and a related story show the whole picture at every width
     And an article with a stored cover shows the cover
+    And a cover with a day and a night version shows only the one for the theme in use
     And an article with none shows its flat plate from web/plates.py
     And an article with neither shows the publication's own plate
 

@@ -144,6 +144,16 @@ body.ti-site {
   :root:not([data-theme="light"], [data-theme="dark"]) .ti-only-dark { display: block; }
 }
 
+/* The two versions of a stored cover on a card. Papyrus's rule for them is in a stylesheet this site does not load */
+.markus-card-image-day { display: contents; }
+.markus-card-image-night { display: none; }
+:root[data-theme="dark"] .markus-card-image-day { display: none; }
+:root[data-theme="dark"] .markus-card-image-night { display: contents; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"], [data-theme="dark"]) .markus-card-image-day { display: none; }
+  :root:not([data-theme="light"], [data-theme="dark"]) .markus-card-image-night { display: contents; }
+}
+
 /* ------------------------------------------------------------------ Name and plates */
 
 /* Anton's letters sit high in their line, so the space above and below them is set unequal here to look equal */
@@ -269,7 +279,6 @@ body.ti-site {
 .ti-opening__headline--long { font-size: clamp(2.25rem, 1.6rem + 2vw, 2.75rem); line-height: 1.12; }
 .ti-opening__dek { font-size: 1.25rem; line-height: 1.4; text-wrap: pretty; }
 .ti-opening__meta { color: var(--on-slab-muted); font-size: 0.875rem; font-weight: 500; line-height: 1.4; }
-.ti-opening__meta .spime-updated { color: inherit; font: inherit; }
 .ti-opening__picture img { display: block; width: 100%; height: auto; }
 .ti-opening__picture figure, .ti-site .ti-opening__picture .papyrus-image { width: 100%; max-width: none; margin: 0; }
 .ti-opening__picture figcaption { padding: var(--space-2) var(--gutter) var(--space-3); color: var(--on-slab-muted); font-size: 0.875rem; line-height: 1.4; }

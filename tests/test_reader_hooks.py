@@ -76,6 +76,13 @@ class SectionLinks(unittest.TestCase):
         self.assertEqual(hooks._front_page_sections(page_of(article("lead", "ai"), article("a", "aws"), article("b", "azure"), article("c", "aws"))), ["aws", "azure"])
 
 
+class TheUpdatedDate(unittest.TestCase):
+    def test_it_has_the_same_format_as_the_published_date(self):
+        markup = '<span class="spime-updated">Updated <time class="spime-updated-date" datetime="2026-12-23T01:41:20.000Z">December 23, 2026</time></span>'
+        self.assertEqual(hooks._updated_line(markup), 'Updated <time datetime="2026-12-23T01:41:20.000Z">23 December 2026</time>.')
+        self.assertEqual(hooks._updated_line(""), "")
+
+
 class Plates(unittest.TestCase):
     def test_every_plate_is_sixteen_by_nine_and_described(self):
         for markup in (*PLATES.values(), PUBLICATION_PLATE):
