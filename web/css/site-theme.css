@@ -150,6 +150,9 @@ body.ti-site {
 .ti-logo { display: inline-flex; font: 400 1em/1 var(--font-display); text-transform: uppercase; white-space: nowrap; }
 .ti-logo > span { padding: 0.2em 0.24em 0.18em; background: var(--red); color: var(--on-red); }
 .ti-logo > span + span { background: var(--on-slab); color: var(--slab); }
+/* The two words sit closer to each other than to the ends */
+.ti-site .ti-logo > span:first-child { padding-inline-end: 0.16em; }
+.ti-site .ti-logo > span:last-child { padding-inline-start: 0.16em; }
 
 .ti-site-icon { display: inline-grid; grid-template-columns: 1fr 1fr; width: 1em; height: 1em; overflow: hidden; }
 .ti-site-icon > span { display: grid; place-items: center; padding-top: 0.05em; background: var(--red); color: var(--on-red); font: 400 0.75em/1 var(--font-display); }
