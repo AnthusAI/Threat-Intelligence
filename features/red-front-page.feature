@@ -29,6 +29,12 @@ Feature: Threat Intelligence looks like a front page on a day when something has
     When I open "/", "/articles/" or one of those articles
     Then the section link, the section heading and the label on its stories all say "Threat Models", with no hyphen
 
+  Scenario: The sections follow what the publication covers
+    Ryan, 2026-12-23: one floating About Us section, and attacks on AI that sees, hears or moves are not Agents. The list follows a topic analysis of the accepted References.
+    Then stories are filed under Agents, Physical AI, Models & Data, Incidents & Research, Cloud & Access, Gaming or About Us
+    And each is written that way in the section links, the section headings and the labels on stories
+    And About Us holds what were the Mission and Newsroom stories
+
   Scenario: A section with nothing featured still has one large story
     Given a section of three articles outside their display windows
     When I open "/"

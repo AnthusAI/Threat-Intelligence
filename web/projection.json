@@ -50,12 +50,13 @@
   "seo": {
     "publisherName": "Anthus AI Solutions",
     "jsonLdTypes": {
-      "ai": "Article",
-      "aws": "Article",
-      "azure": "Article",
+      "about-us": "Article",
+      "agents": "Article",
+      "cloud-access": "Article",
       "gaming": "Article",
-      "mission": "Article",
-      "newsroom": "Article"
+      "incidents-research": "Article",
+      "models-data": "Article",
+      "physical-ai": "Article"
     }
   },
   "fonts": {
