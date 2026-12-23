@@ -61,12 +61,15 @@ def _published(entry) -> str:
 
 
 SECTION_LABELS = {
+    "about-us": "About Us",
+    "agents": "Agents",
     "ai": "AI",
     "aws": "AWS",
-    "azure": "Azure",
+    "cloud-access": "Cloud & Access",
     "gaming": "Gaming",
-    "mission": "Mission",
-    "newsroom": "Newsroom",
+    "incidents-research": "Incidents & Research",
+    "models-data": "Models & Data",
+    "physical-ai": "Physical AI",
 }
 
 

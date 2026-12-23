@@ -79,13 +79,14 @@ class SectionLinks(unittest.TestCase):
 class SectionNames(unittest.TestCase):
     def test_a_section_the_newsroom_adds_is_named_without_hyphens(self):
         self.assertEqual(hooks._section_name("threat-models"), "Threat Models")
-        self.assertEqual(hooks._section_name("aws"), "AWS")
+        self.assertEqual(hooks._section_name("physical-ai"), "Physical AI")
+        self.assertEqual(hooks._section_name("models-data"), "Models & Data")
         self.assertEqual(hooks._section_name(""), "")
         self.assertEqual(hooks.card_kicker(article("a", "threat-models"), None), "Threat Models")
 
     def test_section_headings_have_the_same_names_and_other_headings_are_unchanged(self):
         heading = '<h2 class="papyrus-group-title">{}</h2>'
-        self.assertEqual(hooks.page_finish(heading.format("threat-models") + heading.format("ai"), None), heading.format("Threat Models") + heading.format("AI"))
+        self.assertEqual(hooks.page_finish(heading.format("threat-models") + heading.format("models-data"), None), heading.format("Threat Models") + heading.format("Models &amp; Data"))
         self.assertEqual(hooks.page_finish(heading.format("More stories"), None), heading.format("More stories"))
 
 
