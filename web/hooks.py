@@ -248,6 +248,12 @@ def _opening_picture(entry, picture_from_text: str) -> str:
     return f'<img alt="" class="ti-only-light" src="{escape(image)}"/><img alt="" class="ti-only-dark" src="{escape(dark)}"/>'
 
 
+def _updated_line(papyrus_markup: str) -> str:
+    """When the Story last changed, in the site's date format. Papyrus writes this date in the language's own long form, whatever format it is asked for."""
+    stamp = re.search(r'datetime="([^"]+)"', papyrus_markup or "")
+    return f'Updated <time datetime="{stamp.group(1)}">{escape(_full_date(stamp.group(1)))}</time>.' if stamp else ""
+
+
 def _post(page) -> str:
     """An article or post: the headline beside the whole picture, then the text with Check now and the related Stories and References in the third column,
     and under the text its concepts, references and public revision history."""
@@ -269,7 +275,7 @@ def _post(page) -> str:
     return (
         '<article class="ti-article"><header class="ti-opening"><div class="ti-opening__words">'
         f'<p class="ti-opening__section">{kicker}</p><h1 class="ti-opening__headline{long_headline}">{escape(entry.title)}</h1>{dek}'
-        f'<p class="ti-opening__meta">{escape(authors)}. <time datetime="{escape(published)}">{escape(_full_date(published))}</time>. {page.story_updated_date("%-d %B %Y")}</p></div>'
+        f'<p class="ti-opening__meta">{escape(authors)}. <time datetime="{escape(published)}">{escape(_full_date(published))}</time>. {_updated_line(page.story_updated_date())}</p></div>'
         f'<div class="ti-opening__picture">{_opening_picture(entry, picture)}</div></header>'
         f'<div class="ti-article__columns">{page.page_actions}<div class="ti-article__body">{text}</div>'
         + (f'<div class="ti-article__rail">{rail}</div>' if rail else "")
