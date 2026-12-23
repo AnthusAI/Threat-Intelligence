@@ -1,6 +1,9 @@
 """The rules in web/hooks.py that are plain functions of a story's text. Run with a Python that has papyrus-newsroom installed:
 python -m unittest tests/test_reader_hooks.py
 """
+import json
+import re
+import struct
 import sys
 import unittest
 from pathlib import Path
@@ -103,6 +106,22 @@ class Plates(unittest.TestCase):
             width, height = markup.split('viewBox="')[1].split('"')[0].split()[2:]
             self.assertAlmostEqual(float(width) / float(height), 16 / 9, places=2)
             self.assertIn('aria-label="', markup)
+
+
+class WebIcons(unittest.TestCase):
+    def test_public_pages_and_the_newsroom_name_the_same_icon_files_and_they_exist(self):
+        icons = json.loads((WEB / "projection.json").read_text())["icons"]
+        brand = (WEB.parent / "publication" / "brand.ts").read_text()
+        light, touch = re.search(r'icons: \{ light: "([^"]+)", appleTouch: "([^"]+)" \}', brand).groups()
+        self.assertEqual((icons["icon"], icons["appleTouch"]), (light, touch))
+        for address in (light, touch):
+            self.assertTrue((WEB / address.lstrip("/")).is_file(), address)
+
+    def test_the_home_screen_icon_is_180_pixels_and_opaque(self):
+        header = (WEB / "assets" / "apple-touch-icon.png").read_bytes()[16:26]
+        width, height, _depth, colour = struct.unpack(">IIBB", header)
+        self.assertEqual((width, height), (180, 180))
+        self.assertIn(colour, (0, 2, 3))
 
 
 if __name__ == "__main__":
