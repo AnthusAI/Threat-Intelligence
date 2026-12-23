@@ -146,17 +146,18 @@ body.ti-site {
 
 /* ------------------------------------------------------------------ Name and plates */
 
+/* Anton's letters sit high in their line, so the space above and below them is set unequal here to look equal */
 .ti-logo { display: inline-flex; font: 400 1em/1 var(--font-display); text-transform: uppercase; white-space: nowrap; }
-.ti-logo > span { padding: 0.2em 0.24em 0.27em; background: var(--red); color: var(--on-red); }
+.ti-logo > span { padding: 0.2em 0.24em 0.18em; background: var(--red); color: var(--on-red); }
 .ti-logo > span + span { background: var(--on-slab); color: var(--slab); }
 
 .ti-site-icon { display: inline-grid; grid-template-columns: 1fr 1fr; width: 1em; height: 1em; overflow: hidden; }
-.ti-site-icon > span { display: grid; place-items: center; background: var(--red); color: var(--on-red); font: 400 0.75em/1 var(--font-display); }
+.ti-site-icon > span { display: grid; place-items: center; padding-top: 0.05em; background: var(--red); color: var(--on-red); font: 400 0.75em/1 var(--font-display); }
 .ti-site-icon > span + span { background: var(--on-slab); color: var(--slab); }
 
 .ti-logo-stack { display: block; container-type: inline-size; font-family: var(--font-display); text-align: center; text-transform: uppercase; white-space: nowrap; }
-.ti-logo-stack > span { display: block; padding: 0.1em 0 0.14em; background: var(--red); color: var(--on-red); font-size: 32.4cqw; line-height: 1.02; }
-.ti-logo-stack > span + span { padding: 0.12em 0 0.22em; background: var(--slab); color: var(--on-slab); font-size: 17.75cqw; }
+.ti-logo-stack > span { display: block; padding: 0.1em 0 0.079em; background: var(--red); color: var(--on-red); font-size: 32.4cqw; line-height: 1.02; }
+.ti-logo-stack > span + span { padding: 0.12em 0 0.099em; background: var(--slab); color: var(--on-slab); font-size: 17.75cqw; }
 
 .ti-plate { display: block; width: 100%; aspect-ratio: 16 / 9; }
 .ti-plate-red { fill: var(--red); }
