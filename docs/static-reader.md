@@ -4,10 +4,13 @@
 
 ## What the site owns
 
-- `web/projection.json`: settings. Stories are addressed by id (`urls.storyAddress: "id"`): an `article` is at `/articles/<id>/<slug>/` and a `post` at `/posts/<id>/<slug>/`, where the id selects the page and the slug only decorates it. The six topics (`AI`, `AWS`, `Azure`, `Gaming`, `Mission`, `Newsroom`) are the Stories' stored sections and show as the desk label on cards; they no longer have listing pages. Before 2026-12-21 Stories lived at `/<section>/<slug>/` (the Newsroom section at `/inside-the-newsroom/`); each of the 18 articles then published keeps its old page, recorded once with `papyrus system content record-pre-switch-addresses`.
-- `web/css/site-theme.css`: the look (theme tokens and layout from the redesign handoff; light, dark, system).
+- `web/projection.json`: settings. Stories are addressed by id (`urls.storyAddress: "id"`): an `article` is at `/articles/<id>/<slug>/` and a `post` at `/posts/<id>/<slug>/`, where the id selects the page and the slug only decorates it. The six topics (`AI`, `AWS`, `Azure`, `Gaming`, `Mission`, `Newsroom`) are the Stories' stored sections and show as the section label on cards; they no longer have listing pages. Before 2026-12-21 Stories lived at `/<section>/<slug>/` (the Newsroom section at `/inside-the-newsroom/`); each of the 18 articles then published keeps its old page, recorded once with `papyrus system content record-pre-switch-addresses`.
+- `web/css/site-theme.css`: the look, from the Threat Intelligence design system: Anton and IBM Plex Sans, red, white and black, square corners, every picture 16:9 and whole; light, dark, system.
 - `web/pages/home.md`, `articles.md`, `posts.md`: the front page and the index pages, composed with Papyrus's standard front layout (`::include{kind="top"}` and `layout="front"`).
-- `web/hooks.py`: masthead, the front page's side column, the picture (`card_picture`) and label (`card_kicker`) of a card, footer and post page. `web/pictograms.py` holds the static copies of each post's pictogram plate (keyed by slug) and the masthead web. A new post without an entry has no figure on its page; its card shows its stored cover, or the publication's web on the dot grid.
+- `web/hooks.py`: the name down the left edge, the section links, the brand card, Check now, the picture (`card_picture`) and label (`card_kicker`) of a card, footer and story page.
+- `web/plates.py`: the flat plate of each story with no stored cover (keyed by slug), and the publication's own plate for a story with neither. A stored cover always wins; make covers 16:9.
+- Check now on a story page is lifted from its text: each paragraph that starts "What to check now:", then the list under a closing heading that starts "Checks to run". The Markdown copy keeps them in place. On the front page it is the `checks` list in a story's front matter (the first ranked article that has one, up to three), else `FRONT_PAGE_CHECKS` in `web/hooks.py`.
+- `tests/test_reader_hooks.py` checks those rules: `python -m unittest tests/test_reader_hooks.py`, with a Python that has papyrus-newsroom installed.
 - Editorial values (title, description, date, aliases) are item front matter in the CMS. `bin/front_matter_migration.py` wrote them from the legacy headline and deck columns on 2026-10-21 (columns kept, so the Amplify reader still renders).
 
 ## URL shapes
@@ -16,7 +19,7 @@ Posts moved from `/posts/<slug>` to `/<section>/<slug>/`. Each old `/posts/<slug
 
 ## Dropped on purpose
 
-The in-page Log in button no longer starts the Cognito flow on the public pages: it links to `/newsroom`. The `/settings` page is gone (the theme switch is in the header). The masthead web no longer animates around the title. Relative times ("3d ago") became dates.
+The in-page Log in button no longer starts the Cognito flow on the public pages: it links to `/newsroom`. The `/settings` page is gone (the theme switch is in the footer). The masthead and its web are gone (2026-12-22): the name stands down the left edge. Relative times ("3d ago") became dates.
 
 ## Operations
 

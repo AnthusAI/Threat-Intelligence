@@ -8,7 +8,7 @@
     "productionUrl": "https://threat-intelligence.anth.us",
     "language": "en",
     "componentsCss": false,
-    "dateFormat": "%b %-d"
+    "dateFormat": "%-d %B %Y"
   },
   "storyTypes": {
     "default": "article",
@@ -59,7 +59,7 @@
     }
   },
   "fonts": {
-    "stylesheet": "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
+    "stylesheet": "https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
   },
   "icons": {
     "icon": "/assets/icon.png",
