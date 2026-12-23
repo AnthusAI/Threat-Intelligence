@@ -79,4 +79,5 @@ Feature: Threat Intelligence looks like a front page on a day when something has
   Scenario: The theme is black on white by day and white on black by night
     Then System, Light and Dark in the footer work as before
     And red fields are the same red in both, and red words are a lighter red by night
+    And by night the section links, the name column, the lower half of the brand card, the top of a story and the footer are dark grey, never white
     And no text is set below 14 pixels
