@@ -70,9 +70,14 @@ SECTION_LABELS = {
 }
 
 
+def _section_name(topic: str) -> str:
+    """A stored section as readers see it. The newsroom can add a section at any time, so one with no label of its own is named from its stored form."""
+    return SECTION_LABELS.get(topic) or topic.replace("-", " ").title()
+
+
 def _section_label(entry) -> str:
     """The topic the Story is about. Pages live under their type, so the topic is the stored section, not the page group."""
-    return SECTION_LABELS.get(entry.topic or "", "")
+    return _section_name(entry.topic or "")
 
 
 def _plate(entry) -> str:
@@ -98,7 +103,7 @@ def _front_page_sections(page) -> list[str]:
 def _header(page) -> str:
     """The top of every page: the name down the left edge, which a narrow window replaces with the logo above the section links, and the links themselves."""
     links = "".join(
-        f'<li><a href="/#section-{escape(topic)}">{escape(SECTION_LABELS.get(topic, topic.title()))}</a></li>' for topic in _front_page_sections(page)
+        f'<li><a href="/#section-{escape(topic)}">{escape(_section_name(topic))}</a></li>' for topic in _front_page_sections(page)
     )
     sections = f'<nav aria-label="Sections" class="ti-section-links"><ul>{links}</ul></nav>' if links else ""
     return (
@@ -368,3 +373,11 @@ def page_body(page):
     if page.kind == "item":
         return _shell(page, _post(page))
     return None
+
+
+STORED_SECTION_HEADING = re.compile(r'(<h2 class="papyrus-group-title">)([a-z0-9]+(?:-[a-z0-9]+)*)(</h2>)')
+
+
+def page_finish(html_text: str, page) -> str:
+    """Papyrus heads each section of a listing with its stored form; readers see its name."""
+    return STORED_SECTION_HEADING.sub(lambda heading: heading.group(1) + escape(_section_name(heading.group(2))) + heading.group(3), html_text)
