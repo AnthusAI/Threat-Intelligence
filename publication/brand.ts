@@ -5,6 +5,7 @@ import { PictogramFigure } from "./pictograms/figure";
 
 export const threatIntelligenceBrand: SiteBrand = {
   id: "threat-intelligence",
+  icons: { light: "/assets/icon.png", appleTouch: "/assets/apple-touch-icon.png" },
   appTitle: "Threat Intelligence",
   appDescription: "ANTHUS THREAT INTELLIGENCE from Anthus AI Solutions.",
   mastheadTitle: "THREAT INTELLIGENCE",
