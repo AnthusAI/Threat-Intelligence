@@ -39,6 +39,10 @@ export default defineSite({
     revalidateBaseUrl: revalidateSecretParameterIsConfigured ? "https://threat-intelligence.anth.us" : undefined,
     brandId: "threat-intelligence",
     auth: resolvedAuthConfiguration,
+    agents: {
+      // The NAME of the SSM parameter holding the model key; the same name its hn publication carries. A name is not a secret.
+      openAiKeyParameter: "/amplify/shared/d12wnrx15qbcc2/OPENAI_API_KEY",
+    },
     publication: {
       kind: "s3-projection",
       staticDir: "web",
