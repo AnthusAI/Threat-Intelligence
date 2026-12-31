@@ -18,6 +18,8 @@ from plates import PLATES, PUBLICATION_PLATE
 NAME = "Threat Intelligence"
 TAGLINE = "Practical advice for staying secure as the threat landscape shifts."
 THEME_STORAGE_KEY = "anthus-threat-intelligence-theme"
+AI_AUTHORSHIP_DISCLOSURE = "Researched and written by AI for Anthus AI Solutions."
+CONTACT_ADDRESS = "https://anth.us/engage"
 
 # What each page depends on: every page reads every Story, so a Story in any topic refreshes the front page and listings.
 DEPENDS_ON = None
@@ -122,9 +124,10 @@ def _footer_inner(page) -> str:
     return (
         '<div class="ti-site-footer"><div class="ti-site-footer__about">'
         f'<a aria-label="{NAME}, home" class="ti-site-footer__brand" href="/">{LOGO}</a>'
-        f'<p>{escape(TAGLINE)} Published by Anthus AI Solutions.</p></div>'
+        f'<p>{escape(TAGLINE)} Published by Anthus AI Solutions. {escape(AI_AUTHORSHIP_DISCLOSURE)}</p></div>'
         f'<div class="ti-site-footer__controls"><nav aria-label="Footer"><ul class="ti-site-footer__links">{indexes}'
-        '<li><a href="/feed.xml">RSS feed</a></li><li><a href="/newsroom">Log in</a></li>'
+        '<li><a href="/feed.xml">RSS feed</a></li>'
+        f'<li><a href="{CONTACT_ADDRESS}">Contact and corrections</a></li><li><a href="/newsroom">Log in</a></li>'
         '<li><a href="https://anth.us/privacy/">Privacy</a></li><li><a href="#cookie-settings">Cookie settings</a></li>'
         f'</ul></nav>{_theme_switch()}</div></div>'
     )
@@ -283,7 +286,8 @@ def _post(page) -> str:
     return (
         '<article class="ti-article"><header class="ti-opening"><div class="ti-opening__words">'
         f'<p class="ti-opening__section">{kicker}</p><h1 class="ti-opening__headline{long_headline}">{escape(entry.title)}</h1>{dek}'
-        f'<p class="ti-opening__meta">{escape(authors)}. <time datetime="{escape(published)}">{escape(_full_date(published))}</time>. {_updated_line(page.story_updated_date())}</p></div>'
+        f'<p class="ti-opening__meta">{escape(authors)}. <time datetime="{escape(published)}">{escape(_full_date(published))}</time>. {_updated_line(page.story_updated_date())}</p>'
+        f'<p class="ti-opening__disclosure">{escape(AI_AUTHORSHIP_DISCLOSURE)}</p></div>'
         f'<div class="ti-opening__picture">{_opening_picture(entry, picture)}</div></header>'
         f'<div class="ti-article__columns">{page.page_actions}<div class="ti-article__body">{text}</div>'
         + (f'<div class="ti-article__rail">{rail}</div>' if rail else "")

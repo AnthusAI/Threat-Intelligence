@@ -20,6 +20,7 @@
   "urls": {
     "style": "directory",
     "storyAddress": "id",
+    "draftIndex": false,
     "types": {
       "article": {
         "base": "articles",

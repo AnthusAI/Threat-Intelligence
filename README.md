@@ -52,7 +52,7 @@ The pinned engine is `@anthusai/papyrus` `6.68.3`, set in `package.json` and in 
 
 ## How a change reaches production
 
-1. Branch from `main` and open a pull request to `main`. (`develop` and `staging` exist on GitHub but `develop` is stale; do not use it.)
+1. Branch from `develop` and open a pull request to `develop`. A second pull request from `develop` to `main`, merged with a merge commit, is the release. The Bump Papyrus and Release PR workflows open and merge both by themselves for a Papyrus release.
 2. The `CI and deploy` workflow (`.github/workflows/deploy.yml`) runs `npm ci`, `papyrus-app sync`, `tsc --noEmit` and `npm test` on the pull request.
 3. On a green push to `main`, the same workflow calls the reusable `AnthusAI/Papyrus/.github/workflows/amplify-deploy.yml`, which assumes the GitHub OIDC role `threat-intelligence-github-deploy` (no stored keys) and starts an Amplify RELEASE job for the merged commit on app `d12wnrx15qbcc2`.
 4. The Amplify build (`amplify.yml`) runs `npx ampx pipeline-deploy`, which redeploys the CMS backend and re-projects the site, then builds the Next app. Every merge to `main` therefore deploys, including docs-only ones.

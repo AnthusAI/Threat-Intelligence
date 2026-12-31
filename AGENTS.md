@@ -44,7 +44,7 @@ These are exactly the CI steps. `npm test` runs four Node tests in `publication/
 
 1. Check the release exists (`npm view @anthusai/papyrus version`) and read its release notes.
 2. In one change, set the same exact version in `package.json` (`dependencies["@anthusai/papyrus"]`) and `infra/site.json` (`papyrusVersion`), then run `npm install` so `package-lock.json` agrees.
-3. Run the CI steps above, open a pull request to `main`, merge when green. The merge deploys the backend and re-projects the site. Never bump `package.json` alone: the production build runs `papyrus-infra deploy`, so the version in `infra/site.json` decides the template that ships.
+3. Run the CI steps above, open a pull request to `develop`, merge when green, then release `develop` to `main`. The Bump Papyrus workflow normally does all of this by itself. The release merge deploys the backend and re-projects the site. Never bump `package.json` alone: the production build runs `papyrus-infra deploy`, so the version in `infra/site.json` decides the template that ships.
 
 **Deploy**: merge a pull request to `main`. The `CI and deploy` workflow then starts the Amplify job for that commit on app `d12wnrx15qbcc2` through GitHub OIDC (role `threat-intelligence-github-deploy`). Amplify's own auto-build on `main` is off. Never run `ampx pipeline-deploy` from a local machine. After a merge, check `https://threat-intelligence.anth.us/` returns 200 and `aws amplify list-jobs --app-id d12wnrx15qbcc2 --branch-name main --max-results 3` shows the merged commit. Webhooks and jobs can be minutes late.
 
@@ -75,7 +75,7 @@ A backend deploy re-projects by itself (`reprojectOnDeploy`). Read [site-hosting
 - No real email addresses anywhere in the repository. Use placeholders. Allowlists live in AWS configuration.
 - Shared checkouts: never switch branches and never `git stash`. Use `git worktree add` or a fresh clone.
 - Gherkin specs for every behaviour change, written first. Add scenarios under `features/` in narrative, complete form. Unit tests alone are not enough.
-- Pull requests go to `main`. Commit with conventional commits (`feat:`, `fix:`, `docs:`, `chore:`). Never force-push `main`.
+- Pull requests go to `develop`; a release is a pull request from `develop` to `main`. Commit with conventional commits (`feat:`, `fix:`, `docs:`, `chore:`). Never force-push `main`.
 - No line-level comments in code; use long, clear names.
 - Do not read or write a Kanbus `project/` directory directly; use `kbs`. This repository has no `project/` directory today, and the product board is the Papyrus `PPY` board.
 - Wording: never write "desk" for a section or an editorial role; say "section". Attribution is "AI", never a model or vendor name. Use "Account", not "Organization", for the shared directory tenant.
@@ -90,13 +90,13 @@ A backend deploy re-projects by itself (`reprojectOnDeploy`). Read [site-hosting
 - Never touch Anth.us from here.
 - Ryan owns this site. It is pre-production, so move fast, but still use a pull request.
 
-## Current state (2026-10-23)
+## Current state (2026-12-31)
 
 - Live: `https://threat-intelligence.anth.us/` returns 200 (static projection, CloudFront `E20NJAIXZ1WKWD`); `/newsroom`, `/llms.txt` and `/feed.xml` return 200; GA4 and the consent banner are in the page.
-- Pinned to Papyrus `5.67.0`.
+- The Papyrus pin moves by itself with every Papyrus release; read it in `infra/site.json`, not here.
 - The staging host `threat-intelligence-staging.anth.us` is plain Amplify SSR and redirects when signed out.
 - Planned or open: videos do not play on this stack until the video-script loader port lands. `docs/organizer-cms-rollout.md` is a historical rollout note; its statement that `amplify.yml` does not deploy the backend is out of date (it runs `ampx pipeline-deploy` today). `docs/bootstrap.md` still describes older CLI and SSM details; check it against `papyrus --help` before relying on it.
-- The `develop` branch on GitHub is stale. Work from `main`.
+- Work goes to `develop` first: the Bump Papyrus workflow opens its pull requests there, and the Release PR workflow promotes `develop` to `main`. A change that lands on `main` alone leaves `develop` behind and blocks later bumps.
 
 ## Where the docs live
 
