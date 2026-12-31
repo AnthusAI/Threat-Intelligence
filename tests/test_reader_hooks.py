@@ -97,6 +97,18 @@ class TheUpdatedDate(unittest.TestCase):
         self.assertEqual(hooks._updated_line(""), "")
 
 
+class ReaderTrust(unittest.TestCase):
+    def test_the_footer_says_ai_wrote_the_stories_and_links_to_the_publisher(self):
+        footer_markup = hooks._footer_inner(page_of(article("plain")))
+        self.assertIn(hooks.AI_AUTHORSHIP_DISCLOSURE, footer_markup)
+        self.assertIn(f'<a href="{hooks.CONTACT_ADDRESS}">Contact and corrections</a>', footer_markup)
+
+    def test_the_drafts_list_is_switched_off(self):
+        import json
+        projection_settings = json.loads((WEB / "projection.json").read_text())
+        self.assertIs(projection_settings["urls"]["draftIndex"], False)
+
+
 class Plates(unittest.TestCase):
     def test_every_plate_is_sixteen_by_nine_and_described(self):
         for markup in (*PLATES.values(), PUBLICATION_PLATE):

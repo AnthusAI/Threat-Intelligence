@@ -301,6 +301,7 @@ body.ti-site {
 .ti-opening__headline--long { font-size: clamp(2.25rem, 1.6rem + 2vw, 2.75rem); line-height: 1.12; }
 .ti-opening__dek { font-size: 1.25rem; line-height: 1.4; text-wrap: pretty; }
 .ti-opening__meta { color: var(--on-slab-muted); font-size: 0.875rem; font-weight: 500; line-height: 1.4; }
+.ti-opening__disclosure { color: var(--on-slab-muted); font-size: 0.875rem; font-weight: 500; line-height: 1.4; }
 .ti-opening__picture img { display: block; width: 100%; height: auto; }
 .ti-opening__picture figure, .ti-site .ti-opening__picture .papyrus-image { width: 100%; max-width: none; margin: 0; }
 .ti-opening__picture figcaption { padding: var(--space-2) var(--gutter) var(--space-3); color: var(--on-slab-muted); font-size: 0.875rem; line-height: 1.4; }
