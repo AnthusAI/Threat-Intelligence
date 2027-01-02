@@ -42,6 +42,10 @@
   --font-text: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
+  /* One body text size, for a story's paragraphs and for the summaries on index pages */
+  --papyrus-text-body-size: 1.125rem;
+  --papyrus-text-body-line: 1.6;
+
   --papyrus-radius-md: 0;
   --papyrus-radius-xl: 0;
   --papyrus-front-panel: var(--panel);
@@ -235,9 +239,8 @@ body.ti-site {
 .ti-site .papyrus-layout .markus-card-title a:is(:hover, :focus-visible) { color: var(--red-ink); text-decoration: none; }
 .ti-site .papyrus-layout .markus-card-title a:focus-visible { outline: none; }
 .ti-site .papyrus-layout .markus-card:has(.markus-card-title a:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
-.ti-site .papyrus-layout .markus-card-summary { font-size: 1.0625rem; line-height: 1.5; text-wrap: pretty; }
+.ti-site .papyrus-layout .markus-card-summary { text-wrap: pretty; }
 .ti-site .papyrus-layout .papyrus-brief-blurb { color: var(--ink-muted); }
-.ti-site .papyrus-top .papyrus-top-lead .markus-card-summary { font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); line-height: 1.4; }
 .ti-site .papyrus-layout .papyrus-group-more { display: inline-flex; min-height: 44px; align-items: center; font-size: 0.9375rem; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .ti-site .papyrus-layout.papyrus-group > .papyrus-group-head { border-top: 10px solid var(--ink); padding-top: var(--space-2); }
 
@@ -307,7 +310,7 @@ body.ti-site {
 
 .ti-article__columns { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); padding: var(--space-4) var(--gutter) var(--space-6); }
 .ti-article__columns > * { min-width: 0; }
-.ti-article__body { display: flex; flex-direction: column; gap: 1.25em; font-size: 1.125rem; line-height: 1.6; text-wrap: pretty; }
+.ti-article__body { display: flex; flex-direction: column; gap: 1.25em; font-size: var(--papyrus-text-body-size); line-height: var(--papyrus-text-body-line); text-wrap: pretty; }
 .ti-article__body :where(h2) { margin-top: 0.4em; font: 400 clamp(1.875rem, 1.5rem + 1.2vw, 2.25rem)/1.15 var(--font-display); text-transform: uppercase; text-wrap: balance; }
 .ti-article__body :where(h3) { margin-top: 0.4em; font-size: 1.375rem; font-weight: 700; line-height: 1.25; }
 .ti-article__body :where(h4) { font-size: 1.125rem; font-weight: 700; }
@@ -404,7 +407,7 @@ body.ti-site {
 /* ------------------------------------------------------------------ From a tablet up */
 
 @media (min-width: 48rem) {
-  :root:has(.ti-site) { --gutter: var(--space-5); }
+  :root:has(.ti-site) { --gutter: var(--space-5); --papyrus-text-body-size: 1.25rem; --papyrus-layout-brief-size: 1.375rem; }
   body.ti-site { padding-left: var(--spine-width); }
   .ti-site > main { padding-block: var(--space-5) var(--space-7); }
   .ti-narrow-logo { display: none; }
@@ -413,7 +416,7 @@ body.ti-site {
   .ti-spine__name { font-size: 3.375rem; transform: rotate(180deg); writing-mode: vertical-rl; }
   .ti-spine__name .ti-logo > span { padding: 0.24em 0.2em; }
   .ti-article__columns { padding-block: var(--space-5) var(--space-7); }
-  .ti-article__body { max-width: 680px; font-size: 1.25rem; }
+  .ti-article__body { max-width: 680px; }
   .ti-site-footer { flex-direction: row; align-items: flex-end; justify-content: space-between; }
   .ti-site-footer__controls { align-items: flex-end; }
   .ti-site-footer__links { justify-content: flex-end; }
