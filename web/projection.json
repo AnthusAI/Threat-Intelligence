@@ -64,7 +64,8 @@
   },
   "icons": {
     "icon": "/assets/icon.png",
-    "iconType": "image/png"
+    "iconType": "image/png",
+    "appleTouch": "/assets/apple-touch-icon.png"
   },
   "listings": {
     "types": [

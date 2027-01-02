@@ -94,3 +94,9 @@ Feature: Threat Intelligence looks like a front page on a day when something has
     And by day the frame around the page is black and the top of a story is light grey with black words
     And by night the section links, the name column, the lower half of the brand card, the top of a story and the footer are dark grey, never white
     And no text is set below 14 pixels
+
+  Scenario: The web icon is the publication's T and I everywhere
+    When I open any public page or the newsroom
+    Then the browser tab shows a white T on red beside a white I on black
+    And saving the page to an iPhone or iPad home screen uses the same mark, at 180 pixels with no transparent corners
+    And every icon address the pages name exists on the public site
